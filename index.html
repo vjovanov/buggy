@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buggy Shortlist — Newborn, forest trails, 3-in-1 capable, compact</title>
+<style>
+  :root{
+    --bg:#f7f7f5; --card:#ffffff; --ink:#1c1c1a; --muted:#5f5f57;
+    --line:#e3e3dd; --accent:#2f6f4e; --accent-soft:#e7f0ea;
+    --pass:#1f7a43; --pass-bg:#e6f2ea; --warn:#8a6100; --warn-bg:#fbf1d9;
+    --fail:#a12b2b; --fail-bg:#f8e4e2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#161613; --card:#201f1c; --ink:#ecece6; --muted:#a5a59b;
+      --line:#33322d; --accent:#7bc39a; --accent-soft:#1e2b24;
+      --pass:#7bc39a; --pass-bg:#17281e; --warn:#e0b45a; --warn-bg:#2a2312;
+      --fail:#e88a82; --fail-bg:#2c1817;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1120px;margin:0 auto;padding:2.2rem 1.2rem 4rem;}
+  header h1{font-size:1.9rem;margin:0 0 .3rem;letter-spacing:-.01em;}
+  .sub{color:var(--muted);margin:0 0 1.4rem;font-size:1.02rem;}
+  .reqs{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1.6rem;}
+  .req{background:var(--accent-soft);color:var(--accent);border:1px solid var(--line);
+    border-radius:999px;padding:.35rem .85rem;font-size:.86rem;font-weight:600;}
+  h2.section{font-size:1.2rem;margin:2.4rem 0 .3rem;display:flex;align-items:center;gap:.5rem;}
+  h2.section .dot{width:.7rem;height:.7rem;border-radius:50%;display:inline-block;}
+  .dot.good{background:var(--pass)} .dot.mid{background:var(--warn)} .dot.bad{background:var(--fail)}
+  .section-note{color:var(--muted);margin:.1rem 0 1.2rem;font-size:.94rem;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.15rem 1.25rem;margin:0 0 1.1rem;box-shadow:0 1px 2px rgba(0,0,0,.03);}
+  .card.reject{opacity:.9}
+  .card.pick{border:2px solid var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .pickbar{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.03em;padding:.3rem .7rem;border-radius:8px;margin:0 0 .7rem;display:inline-block}
+  .card.pick2{border:2px solid var(--warn);box-shadow:0 0 0 4px var(--warn-bg)}
+  .pickbar.two{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+  .buy{margin:.5rem 0 .1rem;display:flex;flex-wrap:wrap;gap:.45rem}
+  .buy a{display:inline-block;background:var(--accent-soft);color:var(--accent);text-decoration:none;font-size:.82rem;font-weight:700;padding:.38rem .8rem;border-radius:7px;border:1px solid var(--accent)}
+  .buy a:hover{background:var(--accent);color:var(--bg)}
+  .hb{margin:.5rem 0 0;font-size:.85rem;color:var(--muted)}
+  .hb b{color:var(--ink)}
+  .card h3{margin:0 0 .12rem;font-size:1.18rem}
+  .card.compact h3{font-size:1.05rem}
+  .price{color:var(--muted);font-size:.9rem;margin:0 0 .7rem}
+  .price strong{color:var(--ink)}
+  .rank{float:right;font-size:.74rem;font-weight:700;text-transform:uppercase;
+    letter-spacing:.04em;padding:.2rem .6rem;border-radius:6px;margin-left:.5rem}
+  .rank.top{background:var(--pass-bg);color:var(--pass)}
+  .rank.alt{background:var(--warn-bg);color:var(--warn)}
+  .rank.no{background:var(--fail-bg);color:var(--fail)}
+  .crit{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin:.8rem 0 .3rem}
+  @media(max-width:640px){.crit{grid-template-columns:1fr}}
+  .crit .c{border:1px solid var(--line);border-radius:10px;padding:.55rem .65rem;background:var(--bg)}
+  .crit .lab{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:.2rem}
+  .verd{font-weight:700;font-size:.88rem;display:inline-flex;align-items:center;gap:.3rem}
+  .verd.pass{color:var(--pass)} .verd.warn{color:var(--warn)} .verd.fail{color:var(--fail)}
+  .crit .detail{font-size:.8rem;color:var(--muted);margin-top:.2rem;line-height:1.35}
+  .why{margin:.55rem 0 0;font-size:.94rem}
+  .why b{color:var(--ink)}
+  .colors{margin:.85rem 0 .1rem}
+  .colors .lab2{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:.4rem}
+  .swatches{display:flex;flex-wrap:wrap;gap:.55rem}
+  .sw{width:84px;text-align:center}
+  .sw img{width:84px;height:84px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px;display:block}
+  .sw .cn{font-size:.7rem;color:var(--muted);margin-top:.22rem;line-height:1.2;display:block}
+  .src{margin:.6rem 0 0;font-size:.78rem;color:var(--muted)}
+  .src a{color:var(--accent);text-decoration:none}
+  .src a:hover{text-decoration:underline}
+  details.note{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;
+    padding:.4rem 1rem;margin:0 0 1rem}
+  details.note summary{cursor:pointer;font-weight:600;color:var(--accent);padding:.5rem 0;font-size:.98rem}
+  details.note[open] summary{margin-bottom:.3rem}
+  details.note p{margin:.5rem 0;font-size:.93rem}
+  details.note b{color:var(--ink)}
+  .tradeoff{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:10px;padding:.9rem 1.1rem;margin:0 0 1.4rem;font-size:.95rem}
+  .tradeoff b{color:var(--accent)}
+  table.cmp{width:100%;border-collapse:collapse;margin:1rem 0 0;font-size:.88rem;
+    display:block;overflow-x:auto;white-space:nowrap}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:.5rem .65rem;text-align:left}
+  table.cmp th{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  table.cmp td:first-child,table.cmp th:first-child{position:sticky;left:0;background:var(--card);font-weight:600;white-space:normal}
+  table.cmp th:first-child{background:var(--accent-soft)}
+  .tick{color:var(--pass);font-weight:700}.tw{color:var(--warn);font-weight:700}.tx{color:var(--fail);font-weight:700}
+  footer{margin-top:2.6rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Buggy shortlist for a newborn</h1>
+  <p class="sub">Verified against manufacturer &amp; Swiss retailer sources · prices in CHF · Switzerland availability · updated 21 Jul 2026</p>
+</header>
+
+<div class="reqs">
+  <span class="req">🌲 Light forest trails</span>
+  <span class="req">🔄 3-in-1 <em>capable</em> (boxed or via carrycot + adapter)</span>
+  <span class="req">📦 Compact when packed</span>
+</div>
+
+<div class="tradeoff">
+  <b>Updated requirement.</b> "3-in-1" now means <b>able to become</b> a travel system — carrycot +
+  car-seat adapter available — not necessarily a boxed set. This puts the better all-terrain frames
+  (City Mini GT2, Mountain Buggy) into full contention. The core tension is still
+  <b>true off-road tyres ↔ compact fold</b>: pneumatic all-terrain buggies fold bulky, and the most
+  compact folds use lighter-duty wheels. The <b>Hauck Vision X</b> comes closest to squaring it.
+  <br><b>Stock is not a ranking factor</b> — sold-out models are judged on merit.
+</div>
+
+<details class="note">
+  <summary>Do you actually need "3-in-1"? (short answer: the capability, not the label)</summary>
+  <p><b>3-in-1 is a marketing label, not a feature.</b> What a newborn setup needs is: (1) a
+  <b>lie-flat mode</b> (carrycot or fully-reclining seat) for the first ~6 months — genuinely required;
+  (2) a <b>car seat</b> for the car — needed anyway, but whether it <i>clicks onto the chassis</i> is a
+  convenience; (3) a <b>toddler seat</b> later. You don't need "3-in-1" printed on the box — you need a
+  buggy that can <i>reach</i> those three modes.</p>
+  <p><b>Why the best all-terrain brands don't sell it boxed:</b> they don't make class-leading car seats,
+  so instead of padding a bundle with a mediocre own-brand seat they sell <b>adapters</b> — you pair a top
+  seat (Maxi-Cosi, Cybex, Nuna) of your choice. Boxed 3-in-1 ("Kombikinderwagen") is mainly a DACH retail
+  convention and a value play; it's cheaper and simpler, not better. Also: pediatric advice is to
+  <b>limit time in infant car seats</b>, so many parents barely use the click-on feature and a
+  carrycot + separate car seat covers them fine.</p>
+</details>
+
+<details class="note">
+  <summary>Do you need 3 wheels? (no — tyres and suspension matter, not wheel count)</summary>
+  <p><b>3 wheels is not necessary for forest trails.</b> What matters is <b>air/large all-terrain tyres +
+  suspension</b>. <b>3-wheelers</b> (GT2, Runner 3, TFK, Thule, Mountain Buggy) turn tighter and are the
+  classic jogger format, but the single front wheel can dig into soft mud/sand. <b>4-wheelers</b> (LIONELO
+  Amber, Hauck, Britax) are more stable when loaded and often fold flatter — and are perfectly capable on
+  trails <i>as long as the tyres are air/large with suspension</i>. A 4-wheeler is only bad off-road when it
+  has small hard plastic city wheels — that's the tyre failing, not the extra wheel.</p>
+</details>
+
+<h2 class="section"><span class="dot good"></span>Top picks</h2>
+<p class="section-note">Best balance of all three requirements under the relaxed criterion. Ranked by overall fit.</p>
+
+<!-- MOUNTAIN BUGGY URBAN JUNGLE -->
+<div class="card pick">
+  <div class="pickbar">★ Your pick</div>
+  <span class="rank top">Best ride quality</span>
+  <h3>Mountain Buggy Urban Jungle</h3>
+  <p class="price"><strong>~CHF 628–659</strong> buggy-only (Manor / Galaxus — mostly sold out, verify stock) · <b>confirmed in stock:</b> smart-baby.ch 2-in-1 Black <strong>CHF 769</strong> (incl. soft carrycot)</p>
+  <div class="buy"><a href="https://smart-baby.ch/products/kopie-von-kinderwagen-mountain-buggy-urban-jungle-2in1-black">🛒 Buy 2-in-1 · smart-baby.ch (CHF 769)</a><a href="https://www.4mybaby.ch/en/mountain-buggy-urban-jungle-3.0-22393">4mybaby (buggy)</a><a href="https://www.toppreise.ch/prod_385598.html">Compare CH prices</a></div>
+  <div class="crit">
+    <div class="c"><div class="lab">Forest trails</div><span class="verd pass">✅ Pass</span>
+      <div class="detail">~30 cm air-filled tyres + rear suspension, 3-wheel lockable front. Proper all-terrain frame.</div></div>
+    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Capable</span>
+      <div class="detail">Carrycot Plus (CHF 134) + Maxi-Cosi/Cybex/Nuna clip adapter (~CHF 40), both in stock at 4mybaby. Car seat extra.</div></div>
+    <div class="c"><div class="lab">Compact fold</div><span class="verd warn">⚠️ Moderate</span>
+      <div class="detail">Folded 33 × 63 × 89 cm, 11 kg. <b>Open 83 × 63 × 116 cm</b> (handle adj. 87–120). One-hand fold, taller than Vision X / GT2.</div></div>
+  </div>
+  <p class="hb">🖐️ Handbrake: <b>Yes</b> — cable hand-lever (bicycle-style) for downhill control.</p>
+  <p class="why"><b>The premium ride:</b> true air-filled all-terrain with the best build quality here, and in
+  Europe it's commonly sold pre-bundled with the carrycot. Costs more once assembled and folds bigger.
+  <br><b>Siblings:</b> <i>Terrain</i> (~41 cm wheels, strongest off-road but bulkiest/heaviest, ~CHF 830) ·
+  <i>Swift</i> (smallest fold 72 cm/9 kg but ~25 cm wheels, lighter-duty).</p>
+  <p class="why" style="margin:.6rem 0 .2rem"><b>Complete the 3-in-1 in CH</b> (both verified in stock at 4mybaby): rigid Carrycot Plus <b>CHF 134</b> + Maxi-Cosi/Cybex/Nuna clip adapter <b>~CHF 40</b>, plus your infant car seat. Buggy + carrycot + adapter ≈ <b>CHF 800–830</b> before the seat.</p>
+  <div class="buy"><a href="https://www.4mybaby.ch/en/mountain-buggy-carrycot-plus-urban-jungle-and-terrain-22552">🛒 Carrycot Plus · CHF 134</a><a href="https://www.4mybaby.ch/en/mountain-buggy-urban-jungle-and-terrain-adapter-maxi-cosi-22590">🛒 Adapter · ~CHF 40</a></div>
+  <div class="colors"><div class="lab2">Available colours (3) — only <b>Black</b> currently in stock in CH</div><div class="swatches">
+    <div class="sw"><img src="images/urban-jungle-black.jpg" alt="Black" loading="lazy"><span class="cn">Black</span></div>
+    <div class="sw"><img src="images/urban-jungle-silver.jpg" alt="Silver" loading="lazy"><span class="cn">Silver</span></div>
+    <div class="sw"><img src="images/urban-jungle-nautical.jpg" alt="Nautical" loading="lazy"><span class="cn">Nautical</span></div>
+  </div></div>
+  <p class="src">Sources:
+    <a href="https://mountainbuggy.com/products/urban-jungle">mountainbuggy.com</a> ·
+    <a href="https://smart-baby.ch/products/kinderwagen-mountain-buggy-urban-jungle-2in1-black">smart-baby.ch</a> ·
+    <a href="https://us.mountainbuggy.com/car-seat-adapter-matrix">Car-seat adapter matrix</a></p>
+</div>
+
+<!-- LIONELO (② 2nd pick) -->
+<div class="card compact pick2">
+  <div class="pickbar two">② Your 2nd pick</div>
+  <span class="rank alt">Boxed 3-in-1 · bulky fold</span>
+  <h3>LIONELO Amber 3-in-1</h3>
+  <p class="price"><strong>CHF 360</strong> · Galaxus (&gt;10 in stock) · ~CHF 292–317 via Amazon.de / baby-walz</p>
+  <div class="buy"><a href="https://www.galaxus.ch/de/s10/product/lionelo-amber-3in1-kinderwagen-22858175">🛒 Buy at Galaxus (CH)</a><a href="https://www.amazon.de/-/en/dp/B0FZTJDT96">Amazon.de (cheaper)</a></div>
+  <div class="crit">
+    <div class="c"><div class="lab">Forest trails</div><span class="verd pass">✅ Pass</span><div class="detail">4 pneumatic treaded wheels (rear ~25 cm), dual (front + rear) suspension.</div></div>
+    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Boxed</span><div class="detail">Astrid i-Size car seat included in the box.</div></div>
+    <div class="c"><div class="lab">Compact fold</div><span class="verd warn">⚠️ Bulky</span><div class="detail">Folded ~38 × 60 × 85–91 cm, ~12 kg, wheels fixed. <b>Open 92 × 60 × 111 cm</b> (handle not adjustable).</div></div>
+  </div>
+  <p class="hb">🖐️ Handbrake: <b>Unverified</b> — sources list only a "central brake"; foot vs. hand unconfirmed.</p>
+  <p class="why">Only sub-€400 option with the car seat truly in the box <i>and</i> pneumatic tyres — the fold is its one weakness. Best if you want everything included and have a mid/large trunk.</p>
+  <div class="colors"><div class="lab2">Available colours (5)</div><div class="swatches">
+    <div class="sw"><img src="images/amber-grey-stone.webp" alt="Grey Stone" loading="lazy"><span class="cn">Grey Stone</span></div>
+    <div class="sw"><img src="images/amber-blue-navy.webp" alt="Blue Navy" loading="lazy"><span class="cn">Blue Navy</span></div>
+    <div class="sw"><img src="images/amber-black-onyx.webp" alt="Black Onyx" loading="lazy"><span class="cn">Black Onyx</span></div>
+    <div class="sw"><img src="images/amber-grey-graphite.webp" alt="Grey Graphite" loading="lazy"><span class="cn">Grey Graphite</span></div>
+    <div class="sw"><img src="images/amber-pink-rose.webp" alt="Pink Rose" loading="lazy"><span class="cn">Pink Rose</span></div>
+  </div></div>
+  <p class="src"><a href="https://strollberry.com/strollers/lionelo-amber/">Strollberry</a> · <a href="https://www.amazon.de/-/en/dp/B0FZTJDT96">Amazon.de</a></p>
+</div>
+
+<!-- HAUCK VISION X -->
+<div class="card">
+  <span class="rank top">Best value all-rounder</span>
+  <h3>Hauck Vision X Trio Set</h3>
+  <p class="price"><strong>CHF 474.90</strong> (3-in-1 Black; 4-in-1 i-Size ~CHF 569.90) · Galaxus, in stock</p>
+  <div class="buy"><a href="https://www.galaxus.ch/de/s10/product/hauck-3in1-kinderwagen-set-vision-x-trio-set-black-kinderwagen-54323128">🛒 Buy at Galaxus</a></div>
+  <div class="crit">
+    <div class="c"><div class="lab">Forest trails</div><span class="verd warn">⚠️ Light only</span>
+      <div class="detail"><b>4 wheels.</b> All-terrain puncture-proof wheels (rear 26 cm) + suspension, but rubber — <b>not true pneumatic</b>. Great for paths/gravel, less cushioned on rough ground.</div></div>
+    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Boxed</span>
+      <div class="detail">Carrycot + reversible seat + <b>Drive N Care i-Size car seat + Maxi-Cosi adapter all in-box</b>.</div></div>
+    <div class="c"><div class="lab">Compact fold</div><span class="verd pass">✅ Smallest</span>
+      <div class="detail">Folded 71 × 58 × 32 cm — the most compact here; one-hand, frame 6.4 kg. <b>Open 94 × 58 × 104.5 cm</b> (handle not adjustable).</div></div>
+  </div>
+  <p class="hb">🖐️ Handbrake: <b>No</b> — foot parking brake only.</p>
+  <p class="why"><b>Why #1:</b> the cleanest resolution of "true 3-in-1 <i>and</i> compact fold" — and the
+  cheapest way there (~€300, available to you on galaxus.ch). The only compromise is trail depth: the
+  rubber wheels are for light forest paths, not serious off-road. If your trails are gentle, this is the pick.</p>
+  <div class="colors"><div class="lab2">Available colours (4)</div><div class="swatches">
+    <div class="sw"><img src="images/vision-x-melange-black.jpg" alt="Melange Black" loading="lazy"><span class="cn">Melange Black</span></div>
+    <div class="sw"><img src="images/vision-x-melange-grey.jpg" alt="Melange Grey" loading="lazy"><span class="cn">Melange Grey</span></div>
+    <div class="sw"><img src="images/vision-x-melange-beige.jpg" alt="Melange Beige" loading="lazy"><span class="cn">Melange Beige</span></div>
+    <div class="sw"><img src="images/vision-x-melange-rose.jpg" alt="Melange Rose" loading="lazy"><span class="cn">Melange Rose</span></div>
+  </div></div>
+  <p class="src">Sources:
+    <a href="https://www.babyartikel.de/en/prod/hauck-3in1-stroller-set-vision-x-trio-set-black-incl-i-size-infant-car-seat-drive-n-care-xxl-accessory-package">babyartikel.de</a> ·
+    <a href="https://www.galaxus.ch/en/s10/product/hauck-kinderwagen-3-in-1-4in1-kinderwagen-set-vision-x-trio-set-inkl-i-size-0-months-4-years-pushcha-44692013">galaxus.ch</a></p>
+</div>
+
+<!-- CITY MINI GT2 -->
+<div class="card">
+  <span class="rank top">Best fold + genuine all-terrain</span>
+  <h3>Baby Jogger City Mini GT2</h3>
+  <p class="price"><strong>~CHF 570</strong> (single) · techstudio.ch / Galaxus, in stock</p>
+  <div class="buy"><a href="https://www.galaxus.ch/de/s10/product/babyjogger-city-mini-gt-2-kinderwagen-35334866">🛒 Buy at Galaxus</a><a href="https://www.toppreise.ch/preisvergleich?such=baby+jogger+city+mini+gt2">Compare CH prices</a></div>
+  <div class="crit">
+    <div class="c"><div class="lab">Forest trails</div><span class="verd pass">✅ Pass</span>
+      <div class="detail">3-wheel all-terrain, never-flat "forever-air" rubber tyres (~22 cm), all-wheel suspension.</div></div>
+    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Capable</span>
+      <div class="detail">Carrycot (~£244, adapters incl.) + car-seat adapters (Maxi-Cosi, Cybex, etc.) available. Both bought separately.</div></div>
+    <div class="c"><div class="lab">Compact fold</div><span class="verd pass">✅ Best</span>
+      <div class="detail">One-hand auto-lock fold 78 × 65 × 26.5 cm, 10.3 kg (lightest, self-standing). <b>Open 111.5 × 61.5 × 119 cm</b> (handle adjustable).</div></div>
+  </div>
+  <p class="hb">🖐️ Handbrake: <b>Yes</b> — hand parking-lock on the handle (not a downhill lever).</p>
+  <p class="why"><b>Now a top pick under the relaxed rule:</b> best fold + lightest + genuine all-terrain, and
+  it <i>can</i> become a full 3-in-1. Trade-off: you assemble it — budget beyond the ~€400 sticker for the
+  carrycot (and a car seat + adapter). Choose this if a compact, light fold matters most.</p>
+  <div class="colors"><div class="lab2">Available colours (5)</div><div class="swatches">
+    <div class="sw"><img src="images/gt2-opulent-black.jpg" alt="Opulent Black" loading="lazy"><span class="cn">Opulent Black</span></div>
+    <div class="sw"><img src="images/gt2-stone-grey.jpg" alt="Stone Grey" loading="lazy"><span class="cn">Stone Grey</span></div>
+    <div class="sw"><img src="images/gt2-commuter.jpg" alt="Commuter" loading="lazy"><span class="cn">Commuter</span></div>
+    <div class="sw"><img src="images/gt2-briar-green.jpg" alt="Briar Green" loading="lazy"><span class="cn">Briar Green</span></div>
+    <div class="sw"><img src="images/gt2-pike.jpg" alt="Pike" loading="lazy"><span class="cn">Pike</span></div>
+  </div></div>
+  <p class="src">Sources:
+    <a href="https://www.babyjogger.eu/en/stroller/all-terrain/city-mini-gt2-526">babyjogger.eu</a> ·
+    <a href="https://www.babyjogger.eu/en/accesories/city-mini-2/city-mini-gt2/city-elite-2-carrycot">Carrycot</a></p>
+</div>
+
+<h2 class="section"><span class="dot mid"></span>Also strong — each with one clear compromise</h2>
+<p class="section-note">Meet the requirements but lose to the picks above on one axis (trail depth, fold size, or price).</p>
+
+<!-- SATURN R -->
+<div class="card compact">
+  <span class="rank alt">Boxed 3-in-1 · best trails of the sets</span>
+  <h3>Hauck Saturn R Trio Set</h3>
+  <p class="price"><strong>CHF 459.90</strong> · Galaxus, in stock</p>
+  <div class="buy"><a href="https://www.galaxus.ch/de/s10/product/hauck-3in1-kinderwagen-set-saturn-r-trio-set-inkl-kinderwagen-54323125">🛒 Buy at Galaxus</a></div>
+  <div class="crit">
+    <div class="c"><div class="lab">Forest trails</div><span class="verd pass">✅ Pass</span><div class="detail"><b>4 wheels.</b> Air-chamber wheels + suspension, "convincing off-road".</div></div>
+    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Boxed</span><div class="detail">Maxi-Cosi i-Size car seat + adapters in-box.</div></div>
+    <div class="c"><div class="lab">Compact fold</div><span class="verd warn">⚠️ Moderate</span><div class="detail">Folded 85 × 59 × 39 cm (bigger than Vision X). <b>Open 87 × 59 × 99 cm</b> (handle adj. 98–105).</div></div>
+  </div>
+  <p class="hb">🖐️ Handbrake: <b>No</b> — foot parking brake only.</p>
+  <p class="why">Step up from the Vision X when real trail comfort matters more than the smallest fold — better wheels and a Maxi-Cosi seat included, at the top of budget.</p>
+  <div class="colors"><div class="lab2">Available colours (2)</div><div class="swatches">
+    <div class="sw"><img src="images/saturn-r-melange-black.jpg" alt="Melange Black" loading="lazy"><span class="cn">Melange Black</span></div>
+    <div class="sw"><img src="images/saturn-r-caviar-stone.jpg" alt="Caviar Stone" loading="lazy"><span class="cn">Caviar Stone</span></div>
+  </div></div>
+  <p class="src"><a href="https://www.babyartikel.de/en/prod/hauck-3in1-stroller-set-saturn-r-trio-set-incl-maxi-cosi-i-size-cabriofix-adapter-free-hanging-toy-rattle-ball-melange-black">babyartikel.de</a> · <a href="https://www.hauck.de/en/products/saturn-r-duoset">hauck.de</a></p>
+</div>
+
+<!-- JOIE VERSATRAX -->
+<div class="card compact">
+  <span class="rank alt">Compact boxed 3-in-1 · weak trails</span>
+  <h3>Joie Versatrax</h3>
+  <p class="price"><strong>CHF 379.95</strong> · Galaxus, in stock</p>
+  <div class="buy"><a href="https://www.galaxus.ch/de/s10/product/joie-versatrax-kinderwagen-kinderwagen-47058279">🛒 Buy at Galaxus</a></div>
+  <div class="crit">
+    <div class="c"><div class="lab">Forest trails</div><span class="verd warn">⚠️ Light only</span><div class="detail"><b>4 wheels.</b> Foam-filled rubber tyres, limited suspension.</div></div>
+    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Boxed</span><div class="detail">Carrycot + reversible seat + Joie i-Size seat + adapters.</div></div>
+    <div class="c"><div class="lab">Compact fold</div><span class="verd pass">✅ Compact</span><div class="detail">Folded ~82 × 58.5 × 31.5 cm, 11.7 kg. <b>Open 92.4 × 65.5 × 112 cm</b> (handle adj. 100–109).</div></div>
+  </div>
+  <p class="hb">🖐️ Handbrake: <b>No</b> — foot parking brake only.</p>
+  <p class="why">Compact and genuinely 3-in-1 in the box, but the weakest true trail performer of the strong group — best if your paths are mostly hardpack.</p>
+  <div class="colors"><div class="lab2">Available colours (5)</div><div class="swatches">
+    <div class="sw"><img src="images/joie-shale.png" alt="Shale" loading="lazy"><span class="cn">Shale</span></div>
+    <div class="sw"><img src="images/joie-laurel.jpg" alt="Laurel" loading="lazy"><span class="cn">Laurel</span></div>
+    <div class="sw"><img src="images/joie-pebble.jpg" alt="Pebble" loading="lazy"><span class="cn">Pebble</span></div>
+    <div class="sw"><img src="images/joie-deep-sea.png" alt="Deep Sea" loading="lazy"><span class="cn">Deep Sea</span></div>
+    <div class="sw"><img src="images/joie-shell-gray.png" alt="Shell Gray" loading="lazy"><span class="cn">Shell Gray</span></div>
+  </div></div>
+  <p class="src"><a href="https://strollberry.com/strollers/joie-versatrax/">Strollberry</a></p>
+</div>
+
+<!-- THULE -->
+<div class="card compact">
+  <span class="rank alt">Best trails · pricey · long fold</span>
+  <h3>Thule Urban Glide 3</h3>
+  <p class="price"><strong>from ~CHF 628</strong> (4mybaby.ch; Galaxus ~CHF 727–829 by colour) · in stock</p>
+  <div class="buy"><a href="https://www.galaxus.ch/de/s10/product/thule-urban-glide-3-single-kinderwagen-43877101">🛒 Buy at Galaxus</a><a href="https://www.toppreise.ch/preisvergleich?such=thule+urban+glide+3">Compare CH prices</a></div>
+  <div class="crit">
+    <div class="c"><div class="lab">Forest trails</div><span class="verd pass">✅ Best</span><div class="detail"><b>3 wheels.</b> Pneumatic tyres, ~41 cm rear, full suspension — top off-roader here.</div></div>
+    <div class="c"><div class="lab">3-in-1</div><span class="verd warn">⚠️ Capable</span><div class="detail">Bassinet + car seat both sold separately (2-in-1 as sold).</div></div>
+    <div class="c"><div class="lab">Compact fold</div><span class="verd warn">⚠️ Long</span><div class="detail">Folded 88 × 58 × 31 cm (flat but long), 11.9 kg. <b>Open 104 × 69 × 98–115 cm</b> — widest here (69 cm); handle adjustable.</div></div>
+  </div>
+  <p class="hb">🖐️ Handbrake: <b>Yes</b> — twist-grip downhill hand brake + separate foot parking brake.</p>
+  <p class="why">The best pure trail ride, but expensive and the fold is long/awkward for small cars. Worth it only if rough terrain dominates and budget is flexible.</p>
+  <div class="colors"><div class="lab2">Available colours (5)</div><div class="swatches">
+    <div class="sw"><img src="images/thule-tinted-taupe.png" alt="Tinted Taupe" loading="lazy"><span class="cn">Tinted Taupe</span></div>
+    <div class="sw"><img src="images/thule-mist-green.png" alt="Mist Green" loading="lazy"><span class="cn">Mist Green</span></div>
+    <div class="sw"><img src="images/thule-dark-slate.png" alt="Dark Slate" loading="lazy"><span class="cn">Dark Slate</span></div>
+    <div class="sw"><img src="images/thule-mid-blue.png" alt="Mid Blue" loading="lazy"><span class="cn">Mid Blue</span></div>
+    <div class="sw"><img src="images/thule-black.jpg" alt="Black on Black" loading="lazy"><span class="cn">Black</span></div>
+  </div></div>
+  <p class="src"><a href="https://www.thule.com/en-ch/strollers/jogging-strollers/thule-urban-glide-3-_-10101972">thule.com (CH)</a></p>
+</div>
+
+<!-- TFK MONO 3 -->
+<div class="card compact">
+  <span class="rank alt">Premium pneumatic · priciest</span>
+  <h3>TFK Mono 3</h3>
+  <p class="price"><strong>CHF 1,099</strong> combi (frame-only ~CHF 730 at BabyOne) · babycenterschweiz.ch, in stock</p>
+  <div class="buy"><a href="https://www.babycenterschweiz.ch/kinderwagen/tfk/tfk-kinderwagen/tfk-mono3-kombi-kinderwagen-mit-luftraedern.html">🛒 Buy at babycenterschweiz</a></div>
+  <div class="crit">
+    <div class="c"><div class="lab">Forest trails</div><span class="verd pass">✅ Pass</span><div class="detail">3-wheel all-terrain, ~30 cm Schwalbe pneumatic tyres, individually sprung — TFK names forest trails directly.</div></div>
+    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Capable</span><div class="detail">Carrycot + seat in box; true 3-in-1 via the TFK Group 0 adapter + a compatible car seat (Maxi-Cosi/Cybex/Nuna).</div></div>
+    <div class="c"><div class="lab">Compact fold</div><span class="verd warn">⚠️ Wheels-off</span><div class="detail">Folded 92 × 57 × 43 cm (74 × 50 × 30 wheels-off), ~14 kg. <b>Open 120 × 57 × 111–115 cm</b> — longest here (120 cm); narrowest (57 cm); handle adjustable.</div></div>
+  </div>
+  <p class="hb">🖐️ Handbrake: <b>Yes</b> — hand-lever downhill brake (also serves as the parking brake).</p>
+  <p class="why">A genuinely excellent all-terrain pneumatic buggy that reaches true 3-in-1 — its only real knock is <b>price (~€1,100, roughly 3× the Vision X)</b>. Worth it if budget is open and you want top-tier trail hardware.</p>
+  <p class="src"><a href="https://tfk-buggy.com/en/tfk-mono3/SW10017">tfk-buggy.com</a> · <a href="https://tfk-buggy.com/en/tfk-group-0-car-seat-adapter-tfk-pro-mono3-mono4-mono2/T-006-G0-A">Group 0 adapter</a></p>
+</div>
+
+<!-- KINDERKRAFT -->
+<div class="card compact">
+  <span class="rank alt">Real air tyres · cheap · bulky fold</span>
+  <h3>Kinderkraft Prime / Moov 2 Air</h3>
+  <p class="price"><strong>from CHF 375.95</strong> (Prime; Galaxus ~CHF 399–415) · Interdiscount / Galaxus, in stock</p>
+  <div class="buy"><a href="https://www.galaxus.ch/de/s10/product/kinderkraft-prime-3in1-2020-kinderwagen-13107218">🛒 Buy at Galaxus</a><a href="https://www.interdiscount.ch/de/search?q=kinderkraft%20prime">Interdiscount</a></div>
+  <div class="crit">
+    <div class="c"><div class="lab">Forest trails</div><span class="verd pass">✅ Pass</span><div class="detail"><b>4 wheels.</b> Genuine inflatable tyres + double suspension (Prime).</div></div>
+    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Boxed</span><div class="detail">MINK / MINK PRO car seat + adapters in-box.</div></div>
+    <div class="c"><div class="lab">Compact fold</div><span class="verd fail">❌ Bulky</span><div class="detail">Folded: Moov 108 × 60 × 46 cm; Prime classic-pram footprint. <b>Prime open 100 × 59 × 106 cm</b> (handle not adjustable).</div></div>
+  </div>
+  <p class="hb">🖐️ Handbrake: <b>No</b> — foot/central parking brake only.</p>
+  <p class="why">The cheapest way to get <i>real air tyres + boxed 3-in-1</i> — but both fold large (traditional pram footprint). Good value if trunk space isn't tight.</p>
+  <div class="colors"><div class="lab2">Prime — colours (4)</div><div class="swatches">
+    <div class="sw"><img src="images/kk-prime-black.webp" alt="Prime Black" loading="lazy"><span class="cn">Black</span></div>
+    <div class="sw"><img src="images/kk-prime-grey.jpg" alt="Prime Grey" loading="lazy"><span class="cn">Grey</span></div>
+    <div class="sw"><img src="images/kk-prime-beige.jpg" alt="Prime Beige" loading="lazy"><span class="cn">Beige</span></div>
+    <div class="sw"><img src="images/kk-prime-navy.jpg" alt="Prime Navy" loading="lazy"><span class="cn">Navy</span></div>
+  </div>
+  <div class="lab2" style="margin-top:.55rem">Moov 2 Air — colours (3)</div><div class="swatches">
+    <div class="sw"><img src="images/kk-moov-beige.jpg" alt="Moov 2 Air Beige" loading="lazy"><span class="cn">Beige</span></div>
+    <div class="sw"><img src="images/kk-moov-light-grey.jpg" alt="Moov 2 Air Light Grey" loading="lazy"><span class="cn">Light Grey</span></div>
+    <div class="sw"><img src="images/kk-moov-black.webp" alt="Moov 2 Air Pure Black" loading="lazy"><span class="cn">Pure Black</span></div>
+  </div></div>
+  <p class="src"><a href="https://kinderkraft.de/produkte/prime-2020-3in1">kinderkraft.de (Prime)</a> · <a href="https://kinderkraft.co.uk/products/moov-2-air">Moov 2 Air</a></p>
+</div>
+
+<h2 class="section"><span class="dot bad"></span>Considered &amp; rejected</h2>
+<p class="section-note">Fail a hard requirement, have a dealbreaking price, or aren't realistically buyable in Switzerland.</p>
+
+<div class="card reject compact">
+  <span class="rank no">✗ Not available in CH</span>
+  <h3>Britax Römer B-Motion 4 Plus</h3>
+  <p class="price">discontinued in CH (no live Swiss offer) · only the non-Plus <b>B-Motion 4</b> is still sold (~CHF 294)</p>
+  <p class="hb">🖐️ Handbrake: <b>No</b> — foot parking brake only.</p>
+  <p class="why"><b>Rejected on availability:</b> a compact, 3-in-1-capable 4-wheeler with native Click &amp; Go and foam tyres (light trails only) — but no longer buyable in Switzerland (toppreise shows no offers; the Swiss retailer pages now 404). For a Britax, look at the current <b>B-Motion 4</b> (non-Plus) instead, or buy the Plus cross-border from Germany (unverified).</p>
+  <div class="colors"><div class="lab2">Colours (were offered): 4</div><div class="swatches">
+    <div class="sw"><img src="images/britax-cosmos-black.jpg" alt="Cosmos Black" loading="lazy"><span class="cn">Cosmos Black</span></div>
+    <div class="sw"><img src="images/britax-lagoon-green.jpg" alt="Lagoon Green" loading="lazy"><span class="cn">Lagoon Green</span></div>
+    <div class="sw"><img src="images/britax-sand-beige.jpg" alt="Sand Beige" loading="lazy"><span class="cn">Sand Beige</span></div>
+    <div class="sw"><img src="images/britax-olive-green.jpg" alt="Olive Green" loading="lazy"><span class="cn">Olive Green</span></div>
+  </div></div>
+  <p class="src"><a href="https://strollberry.com/strollers/britax-b-motion-4-plus/">Strollberry</a> · <a href="https://www.toppreise.ch/preisvergleich/Baby/BRITAX-ROEMER-B-Motion-4-Plus-p530226">toppreise (no offers)</a></p>
+</div>
+
+<div class="card reject compact">
+  <span class="rank no">✗ Can't become 3-in-1</span>
+  <h3>hauck Runner 3</h3>
+  <p class="price">~€255–280 · genuine all-terrain 3-wheel jogger</p>
+  <p class="hb">🖐️ Handbrake: <b>Yes</b> — handlebar handbrake for downhill speed control.</p>
+  <p class="why"><b>Rejected:</b> genuine all-terrain <b>3-wheel</b> jogger, but it has <b>no infant car-seat compatibility at all</b> — no adapter exists, so it can't reach 3-in-1 even under the relaxed rule. Carrycot is only an optional soft add-on. This is a capability failure, not a stock issue.
+  <span class="src"><a href="https://www.hauck.de/en/products/runner-3">hauck.de</a></span></p>
+</div>
+
+<div class="card reject compact">
+  <span class="rank no">✗ ~€800+ · light trails only</span>
+  <h3>ABC Design Salsa 4 Air</h3>
+  <p class="price">~€799 base 2-in-1 / ~€800–1,183 with Tulip car seat</p>
+  <p class="hb">🖐️ Handbrake: <b>No</b> — foot parking brake only.</p>
+  <p class="why"><b>Rejected:</b> comfortable air-tyred 4-wheeler, but Partial on all three — <b>not marketed as all-terrain</b> (light gravel/cobble only), true 3-in-1 only in the specific "3in1 incl. Tulip" bundle (base set has no car seat), and a bulky 14.5 kg fold that doesn't free-stand. At ~€800+ it offers no advantage over the cheaper top picks.
+  <span class="src"><a href="https://strollberry.com/strollers/abc-design-salsa-4-air/">Strollberry</a> · <a href="https://www.babyartikel.de/en/marke/abc-design">babyartikel.de</a></span></p>
+</div>
+
+<div class="card reject compact">
+  <span class="rank no">✗ 15 kg weight limit</span>
+  <h3>X-lander X-Move</h3>
+  <p class="price">~€300 · air tyres + suspension</p>
+  <p class="hb">🖐️ Handbrake: <b>No</b> — foot central parking brake only.</p>
+  <p class="why"><b>Rejected:</b> <b>4-wheel</b> with air tyres + suspension, but rated only to <b>15 kg</b> — a real functional limit (most rivals reach 22–25 kg, i.e. ~4 years), so your child outgrows it early. The car seat is also adapter-only, not in-box. Down-ranked on capability, not stock.
+  <span class="src"><a href="https://x-lander.com/en/p/pushchair-travel-system-x-move/">x-lander.com</a></span></p>
+</div>
+
+<h2 class="section">At a glance</h2>
+<table class="cmp">
+  <tr><th>Model</th><th>Price (CHF)</th><th>Wheels (Ø)</th><th>Suspension</th><th>Handbrake</th><th>Trails</th><th>3-in-1</th><th>Fold (L×W×H)</th><th>Weight</th><th>Buy in CH</th></tr>
+  <tr><td>Mountain Buggy Urban Jungle ★</td><td>~628 (buggy)</td><td>3 · ~30 cm</td><td>Rear</td><td class="tick">✅ downhill</td><td class="tick">✅</td><td class="tick">✅ add-ons</td><td class="tw">33×63×89</td><td>11 kg</td><td class="tick">Manor / 4mybaby</td></tr>
+  <tr><td>LIONELO Amber ②</td><td>360 (DE ~300)</td><td>4 · rear ~25 cm</td><td>Front+rear</td><td>? unverified</td><td class="tick">✅</td><td class="tick">✅ boxed</td><td class="tw">38×60×~88</td><td>~12 kg</td><td class="tick">Galaxus</td></tr>
+  <tr><td>Hauck Vision X Trio</td><td>474.90</td><td>4 · rear 26 cm</td><td>Yes</td><td>No</td><td class="tw">⚠️ light</td><td class="tick">✅ boxed</td><td class="tick">71×58×32</td><td>set ~20 kg</td><td class="tick">Galaxus</td></tr>
+  <tr><td>Baby Jogger City Mini GT2</td><td>~570</td><td>3 · ~22 cm</td><td>All-wheel</td><td class="tw">✅ parking</td><td class="tick">✅</td><td class="tick">✅ add-ons</td><td class="tick">78×65×26.5</td><td>10.3 kg</td><td class="tick">techstudio / Galaxus</td></tr>
+  <tr><td>Hauck Saturn R Trio</td><td>459.90</td><td>4 · air-chamber</td><td>Yes</td><td>No</td><td class="tick">✅</td><td class="tick">✅ boxed</td><td class="tw">85×59×39</td><td>—</td><td class="tick">Galaxus</td></tr>
+  <tr><td>Joie Versatrax</td><td>379.95</td><td>4</td><td>Limited</td><td>No</td><td class="tw">⚠️ light</td><td class="tick">✅ boxed</td><td class="tick">82×58.5×31.5</td><td>11.7 kg</td><td class="tick">Galaxus</td></tr>
+  <tr><td>Thule Urban Glide 3</td><td>from ~628</td><td>3 · ~41 cm rear</td><td>Full</td><td class="tick">✅ downhill</td><td class="tick">✅ best</td><td class="tw">⚠️ add-ons</td><td class="tw">88×58×31</td><td>11.9 kg</td><td class="tick">4mybaby</td></tr>
+  <tr><td>TFK Mono 3</td><td>1,099</td><td>3 · ~30 cm</td><td>Sprung (each)</td><td class="tick">✅ downhill</td><td class="tick">✅</td><td class="tick">✅ add-ons</td><td class="tw">92×57×43 (wheels off 74×50×30)</td><td>~14 kg</td><td class="tick">babycenterschweiz</td></tr>
+  <tr><td>Kinderkraft Prime / Moov 2 Air</td><td>from 375.95</td><td>4 · large air</td><td>Double (Prime)</td><td>No</td><td class="tick">✅</td><td class="tick">✅ boxed</td><td class="tx">up to 108×60×46</td><td>~12 kg</td><td class="tick">Interdiscount</td></tr>
+  <tr class="reject"><td>Britax B-Motion 4 Plus</td><td>~302 (DE)</td><td>4 · rear ~25 cm</td><td>All-wheel</td><td>No</td><td class="tw">⚠️ light</td><td class="tick">✅ add-ons</td><td class="tick">73×55.5×45</td><td>~11 kg</td><td class="tx">✗ Not in CH</td></tr>
+  <tr class="reject"><td>hauck Runner 3</td><td>~260</td><td>3 · ~30/41 cm</td><td>Adj. rear</td><td class="tick">✅ downhill</td><td class="tick">✅</td><td class="tx">❌ none</td><td class="tw">47×56×84.5</td><td>~14 kg</td><td>—</td></tr>
+</table>
+
+<footer>
+  Facts verified against manufacturer and retailer pages (linked per model). Some live prices could not be
+  auto-fetched and reflect listed street prices; folded dimensions and bundle contents (which exact car seat)
+  vary by colour/retailer — confirm the specific SKU before buying. "3-in-1" here means the capability is
+  reachable (boxed, or via an available carrycot + car-seat adapter). All 14 researched candidates are now
+  included.
+</footer>
+</div>
+</body>
+</html>
