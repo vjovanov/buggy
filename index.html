@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buggy Shortlist — Newborn, forest trails, 3-in-1 capable, compact</title>
+<title>Buggy Shortlist — Newborn, forest trails, 3-in-1 capable, compact, handbrake</title>
 <style>
   :root{
     --bg:#f7f7f5; --card:#ffffff; --ink:#1c1c1a; --muted:#5f5f57;
@@ -28,6 +28,7 @@
   .reqs{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1.6rem;}
   .req{background:var(--accent-soft);color:var(--accent);border:1px solid var(--line);
     border-radius:999px;padding:.35rem .85rem;font-size:.86rem;font-weight:600;}
+  .req.new{border-color:var(--accent);border-width:2px}
   h2.section{font-size:1.2rem;margin:2.4rem 0 .3rem;display:flex;align-items:center;gap:.5rem;}
   h2.section .dot{width:.7rem;height:.7rem;border-radius:50%;display:inline-block;}
   .dot.good{background:var(--pass)} .dot.mid{background:var(--warn)} .dot.bad{background:var(--fail)}
@@ -53,9 +54,13 @@
   .rank.top{background:var(--pass-bg);color:var(--pass)}
   .rank.alt{background:var(--warn-bg);color:var(--warn)}
   .rank.no{background:var(--fail-bg);color:var(--fail)}
-  .crit{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin:.8rem 0 .3rem}
+  .crit{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:.8rem 0 .3rem}
+  @media(max-width:900px){.crit{grid-template-columns:1fr 1fr}}
   @media(max-width:640px){.crit{grid-template-columns:1fr}}
   .crit .c{border:1px solid var(--line);border-radius:10px;padding:.55rem .65rem;background:var(--bg)}
+  .crit .c.brake{border-color:var(--accent);background:var(--accent-soft)}
+  .crit .c.brake.warn{border-color:var(--warn);background:var(--warn-bg)}
+  .crit .c.brake.no{border-color:var(--fail);background:var(--fail-bg)}
   .crit .lab{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:.2rem}
   .verd{font-weight:700;font-size:.88rem;display:inline-flex;align-items:center;gap:.3rem}
   .verd.pass{color:var(--pass)} .verd.warn{color:var(--warn)} .verd.fail{color:var(--fail)}
@@ -68,6 +73,7 @@
   .sw{width:84px;text-align:center}
   .sw img{width:84px;height:84px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px;display:block}
   .sw .cn{font-size:.7rem;color:var(--muted);margin-top:.22rem;line-height:1.2;display:block}
+  .sw.text{width:auto;min-width:84px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:8px;padding:.5rem .7rem;font-size:.78rem;color:var(--muted)}
   .src{margin:.6rem 0 0;font-size:.78rem;color:var(--muted)}
   .src a{color:var(--accent);text-decoration:none}
   .src a:hover{text-decoration:underline}
@@ -86,6 +92,7 @@
   table.cmp th{background:var(--accent-soft);color:var(--accent);font-weight:600}
   table.cmp td:first-child,table.cmp th:first-child{position:sticky;left:0;background:var(--card);font-weight:600;white-space:normal}
   table.cmp th:first-child{background:var(--accent-soft)}
+  table.cmp th.key{background:var(--accent);color:var(--bg)}
   .tick{color:var(--pass);font-weight:700}.tw{color:var(--warn);font-weight:700}.tx{color:var(--fail);font-weight:700}
   footer{margin-top:2.6rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
 </style>
@@ -94,23 +101,58 @@
 <div class="wrap">
 <header>
   <h1>Buggy shortlist for a newborn</h1>
-  <p class="sub">Verified against manufacturer &amp; Swiss retailer sources · prices in CHF · Switzerland availability · updated 21 Jul 2026</p>
+  <p class="sub">Verified against manufacturer &amp; Swiss retailer sources · prices in CHF · Switzerland availability · updated 5 Aug 2026</p>
 </header>
 
 <div class="reqs">
   <span class="req">🌲 Light forest trails</span>
   <span class="req">🔄 3-in-1 <em>capable</em> (boxed or via carrycot + adapter)</span>
   <span class="req">📦 Compact when packed</span>
+  <span class="req new">🖐️ Handbrake on the handlebar</span>
 </div>
 
 <div class="tradeoff">
-  <b>Updated requirement.</b> "3-in-1" now means <b>able to become</b> a travel system — carrycot +
-  car-seat adapter available — not necessarily a boxed set. This puts the better all-terrain frames
-  (City Mini GT2, Mountain Buggy) into full contention. The core tension is still
-  <b>true off-road tyres ↔ compact fold</b>: pneumatic all-terrain buggies fold bulky, and the most
-  compact folds use lighter-duty wheels. The <b>Hauck Vision X</b> comes closest to squaring it.
+  <b>New hard requirement: a handbrake.</b> A brake on the handlebar is now requirement #4, and it
+  reshuffles the whole list. Handbrakes live in two places — <b>three-wheel joggers</b> (Thule, Mountain
+  Buggy, Baby Jogger, UPPAbaby) and <b>premium DACH trekking prams</b> (TFK, Hartan, Naturkind, Gesslein),
+  where they are usually a paid option you must order deliberately. Almost every <i>budget boxed</i> 3-in-1
+  set ships a foot pedal only, so this requirement knocks out <b>five of the previous nine qualifiers</b>,
+  including the two models that used to sit at the top of this page: the Hauck Vision X, Hauck Saturn R,
+  Joie Versatrax, Kinderkraft and the LIONELO Amber all have foot brakes only. What survives costs more —
+  <b>CHF 570–1,700 rather than CHF 360–475</b> — and mostly folds bigger. That is the price of the brake.
+  <br><b>The catch:</b> "handbrake" covers two different things. Seven models here have a true
+  <b>downhill drag brake</b> you modulate while walking; two others have a hand-operated <b>parking</b>
+  brake that locks the wheels but gives no speed control on a descent. They are ranked in separate
+  groups below.
+  <br><b>Second search pass (4 Aug 2026) — four more qualifiers found, and one earlier claim was wrong.</b>
+  A targeted hunt for handbrakes beyond the jogger aisle turned up the <b>UPPAbaby Ridge</b> (CHF 799,
+  disc drag brake), <b>TFK mono4</b>, <b>Naturkind Lux Evo mit HB</b> (CHF 719) and the <b>Hartan Racer GTS
+  mit Handbremse</b> — all buyable in Switzerland today. Three of those four are <b>four-wheelers</b>, which
+  kills the earlier claim on this page that the handbrake requirement rules 4-wheel prams out: it rules out
+  the cheap boxed 3-in-1 sets, not the format. The German/Austrian trekking-pram makers (Hartan, Naturkind,
+  Gesslein) sell a handbrake as a paid option or a factory variant — you have to order it deliberately, and
+  on Hartan and Gesslein it can also be retrofitted later.
   <br><b>Stock is not a ranking factor</b> — sold-out models are judged on merit.
 </div>
+
+<details class="note" open>
+  <summary>What counts as a handbrake? (drag vs. parking — they are not the same)</summary>
+  <p><b>Downhill drag brake</b> — a cable lever or twist-grip you squeeze <i>while walking</i> to bleed
+  off speed on a descent, like a bicycle brake. This is the one that matters on sloped forest trails:
+  loaded pram + wet roots + gradient is exactly where a foot pedal is useless, because the pram is
+  moving and your hands are the only thing on it. <b>Thule Urban Glide 3, Mountain Buggy Terrain,
+  TFK Mono 3, TFK mono4, UPPAbaby Ridge, Naturkind Lux Evo (HB) and Hartan Racer GTS (mit Handbremse)</b>
+  have this.</p>
+  <p><b>Hand-operated parking brake</b> — a lever on the bar that locks the wheels once you have already
+  <i>stopped</i>. Genuinely nicer than a foot pedal (no hunting for it with a boot on, nothing to snag),
+  and it satisfies the requirement as written — but it does <b>not</b> slow you down on a hill.
+  <b>Mountain Buggy Urban Jungle and Baby Jogger City Mini GT2</b> have this, and only this.</p>
+  <p><b>Correction to the previous version of this page:</b> the Urban Jungle was listed here as having a
+  "bicycle-style lever for downhill control". That was wrong. Mountain Buggy's own spec calls it a
+  <b>"go / stop handbrake"</b>, and their support article describes a cable-and-pin wheel lock — the
+  drag brake is a <b>Terrain</b> feature, not an Urban Jungle one. If downhill control is the reason you
+  want a handbrake, that correction on its own changes the answer.</p>
+</details>
 
 <details class="note">
   <summary>Do you actually need "3-in-1"? (short answer: the capability, not the label)</summary>
@@ -125,41 +167,367 @@
   convention and a value play; it's cheaper and simpler, not better. Also: pediatric advice is to
   <b>limit time in infant car seats</b>, so many parents barely use the click-on feature and a
   carrycot + separate car seat covers them fine.</p>
+  <p><b>The handbrake requirement sharpens this — but less than it first looked.</b> The three cheap
+  <i>jogger-style</i> survivors (Thule, Mountain Buggy, UPPAbaby) reach 3-in-1 through adapters, so budget
+  the carrycot and car seat as separate line items. The three DACH trekking prams found in the second pass
+  (<b>TFK mono4, Naturkind Lux Evo, Hartan Racer GTS</b>) do include a carrycot or convertible combi unit in
+  the box, and take a car seat via a ~CHF 60 adapter — closer to the boxed-3-in-1 economics, at a higher
+  sticker price.</p>
 </details>
 
 <details class="note">
-  <summary>Do you need 3 wheels? (no — tyres and suspension matter, not wheel count)</summary>
-  <p><b>3 wheels is not necessary for forest trails.</b> What matters is <b>air/large all-terrain tyres +
-  suspension</b>. <b>3-wheelers</b> (GT2, Runner 3, TFK, Thule, Mountain Buggy) turn tighter and are the
-  classic jogger format, but the single front wheel can dig into soft mud/sand. <b>4-wheelers</b> (LIONELO
-  Amber, Hauck, Britax) are more stable when loaded and often fold flatter — and are perfectly capable on
-  trails <i>as long as the tyres are air/large with suspension</i>. A 4-wheeler is only bad off-road when it
-  has small hard plastic city wheels — that's the tyre failing, not the extra wheel.</p>
+  <summary>Do you need 3 wheels? (no — corrected: four-wheelers with handbrakes do exist)</summary>
+  <p><b>Wheel count still isn't the thing that matters for terrain</b> — <b>air/large all-terrain tyres +
+  suspension</b> is. A 4-wheeler with proper air tyres handles trails fine, and is more stable when loaded.</p>
+  <p><b>Correction to the previous version of this page.</b> It said the handbrake requirement "selects for
+  3-wheelers" and rules 4-wheel prams out. That was an artefact of only searching the jogger aisle. The
+  jogger format did inherit bicycle hardware — cable levers, twist grips, disc brakes — but so did the
+  German/Austrian <i>trekking</i> pram segment: <b>TFK mono4</b> (4 × Schwalbe air tyres, same lever as the
+  Mono 3), <b>Naturkind Lux Evo mit HB</b> and <b>Hartan Racer GTS mit Handbremse</b> are all four-wheelers
+  with a real hand-operated drag brake, all buyable in CH.</p>
+  <p>What the requirement <i>does</i> rule out is the <b>budget boxed 3-in-1</b> segment (Hauck, Kinderkraft,
+  LIONELO, Joie) — those universally use a central foot bar. So the trade you actually face is
+  <b>price</b>, not wheel count: a handbrake on a 4-wheel pram costs CHF 719–1,700 rather than CHF 360–475.</p>
+  <p>The 3-wheel caveat that remains: a single front wheel can dig into soft mud or sand. Every 3-wheeler
+  here has a lockable front wheel, which is the mitigation — lock it straight for loose ground.</p>
 </details>
 
-<h2 class="section"><span class="dot good"></span>Top picks</h2>
-<p class="section-note">Best balance of all three requirements under the relaxed criterion. Ranked by overall fit.</p>
+<h2 class="section"><span class="dot good"></span>Average review grade — the six 3-wheelers with a handbrake</h2>
+<p class="section-note">Every 3-wheel candidate on this page that has <i>any</i> hand-operated brake, graded on published reviews rather than on spec sheets. <b>Method:</b> up to three independent sources per model — one lab test (BabyGearLab, scored /100), one expert press review (MadeForMums, scored /5), and one owner-rating pool — each normalised to <b>/10</b> and averaged unweighted. A model is only as trustworthy as the number of sources behind it, so the source count is shown.</p>
 
-<!-- MOUNTAIN BUGGY URBAN JUNGLE -->
+<table class="cmp">
+  <tr>
+    <th class="key">Model</th><th>Lab test<br><small>BabyGearLab /100 → /10</small></th>
+    <th>Expert review<br><small>MadeForMums /5 → /10</small></th>
+    <th>Owner ratings<br><small>/5 → /10</small></th>
+    <th class="key">Average grade</th><th>Sources</th><th>Brake</th>
+  </tr>
+  <tr>
+    <td>Thule Urban Glide 3</td><td>8.4 <small>(84/100, #2 of 10)</small></td><td>9.6 <small>(4.8/5)</small></td>
+    <td>9.4 <small>(REI 4.7/5, n=68)</small></td><td class="tick">9.1</td><td>3</td><td class="tick">Drag</td>
+  </tr>
+  <tr>
+    <td>TFK Mono 3</td><td>— <small>not tested</small></td><td>— <small>not tested</small></td>
+    <td>— <small>no pool found</small></td><td class="tw">8.9 ⚠️</td><td>1</td><td class="tick">Drag</td>
+  </tr>
+  <tr>
+    <td>UPPAbaby Ridge</td><td>7.5 <small>(75/100, #4 of 10)</small></td><td>8.8 <small>(4.4/5)</small></td>
+    <td>9.6 <small>(Target 4.81/5, n=106)</small></td><td class="tick">8.6</td><td>3</td><td class="tick">Drag</td>
+  </tr>
+  <tr>
+    <td>Baby Jogger City Mini GT2</td><td>6.2 <small>(62/100, #16 of 17)</small></td><td>9.6 <small>(4.8/5)</small></td>
+    <td>— <small>no clean pool</small></td><td class="tw">7.9 ⚠️</td><td>2</td><td class="tw">Park only</td>
+  </tr>
+  <tr>
+    <td>Mountain Buggy Urban Jungle</td><td>— <small>not tested</small></td><td>8.6 <small>(4.3/5)</small></td>
+    <td>7.0 <small>(ProductReview 3.5/5, n=79)</small></td><td class="tw">7.8</td><td>2</td><td class="tw">Park only</td>
+  </tr>
+  <tr>
+    <td>Mountain Buggy Terrain 3.0</td><td>6.3 <small>(63/100, below avg.)</small></td><td>8.4 <small>(4.2/5)</small></td>
+    <td>7.4 <small>(ProductReview 3.7/5, n=23)</small></td><td class="tw">7.4</td><td>3</td><td class="tick">Drag</td>
+  </tr>
+</table>
+
+<p class="src">Grade sources:
+  <a href="https://www.babygearlab.com/reviews/getting-around/jogging-stroller/thule-urban-glide-3">BGL Urban Glide 3 (84)</a> ·
+  <a href="https://www.babygearlab.com/reviews/getting-around/jogging-stroller/uppababy-ridge">BGL Ridge (75)</a> ·
+  <a href="https://www.babygearlab.com/reviews/getting-around/jogging-stroller/mountain-buggy-terrain">BGL Terrain (63)</a> ·
+  <a href="https://www.babygearlab.com/reviews/getting-around/full-size-stroller/baby-jogger-city-mini-gt2">BGL City Mini GT2 (62)</a> ·
+  <a href="https://www.madeformums.com/reviews/thule-urban-glide-3-all-terrain-pushchair-review/">MFM Urban Glide 3 (4.8)</a> ·
+  <a href="https://www.madeformums.com/reviews/uppababy-ridge-pushchair-review/">MFM Ridge (4.4)</a> ·
+  <a href="https://www.madeformums.com/reviews/mountain-buggy-urban-jungle-review/">MFM Urban Jungle (4.3)</a> ·
+  <a href="https://www.madeformums.com/reviews/mountain-buggy-terrain-pushchair-review/">MFM Terrain (4.2)</a> ·
+  <a href="https://www.madeformums.com/reviews/baby-jogger-city-mini-gt2-pushchair-review/">MFM City Mini GT2 (4.8)</a> ·
+  <a href="https://www.babyandfamily.de/tfk-mono3-im-Test-Kombikinderwagen-mit-Luftreifen-fuer-aktive-Familien">babyandfamily Mono3 (89/100, Note 1.6)</a> ·
+  <a href="https://www.rei.com/product/C04571/thule-urban-glide-3-stroller">REI owners</a> ·
+  <a href="https://www.productreview.com.au/listings/mountain-buggy-terrain">ProductReview Terrain</a> ·
+  <a href="https://www.productreview.com.au/listings/mountain-buggy-urban-jungle">ProductReview Urban Series</a></p>
+
+<div class="tradeoff">
+  <b>Narrow selection: two models — Thule Urban Glide 3 and UPPAbaby Ridge.</b>
+  They are the only 3-wheelers here that combine a <b>true downhill drag brake</b> with a grade built on
+  <b>all three source types</b>, and they finish 1st and 3rd overall — the model between them (TFK Mono 3)
+  rests on a single German magazine test.
+  <br><b>Why the other four drop out:</b>
+  <br>· <b>TFK Mono 3 — 8.9, one source.</b> The grade is high but it is one test, with no lab test, no
+  UK/US expert review and no owner pool to check it against. At <b>CHF 1,099</b> — double the Ridge's street
+  price — that is not enough evidence. Note also that Stiftung Warentest failed the predecessor
+  <i>Mono</i> in 09/2021 (<i>mangelhaft</i>, DEHP over the EU limit in the supplied rain cover); that verdict
+  is on the older model, not the Mono 3, but it is the only independent lab data that exists on the line.
+  <br>· <b>Baby Jogger City Mini GT2 — 7.9, parking brake only.</b> No speed control on a descent, and the
+  one lab test that exists ranks it <b>#16 of 17</b> full-size strollers. MadeForMums' 4.8 is the outlier
+  here, not the consensus.
+  <br>· <b>Mountain Buggy Urban Jungle — 7.8, parking brake only.</b> Same brake limitation; owners rate the
+  Urban series <b>3.5/5</b> across 79 reviews, well below the press.
+  <br>· <b>Mountain Buggy Terrain 3.0 — 7.4, lowest of the six.</b> It has the right brake, but it is the
+  weakest-graded model on the page on both lab test (63/100) and owner ratings (3.7/5), and MadeForMums
+  scored it lowest of all six on "worth the money" (3.5/5). A V4 is also arriving, so CH stock is run-out.
+  <br><b>One caveat on the winner:</b> BabyGearLab scored the Urban Glide 3 at 84 and ranked it #2, then
+  withheld its recommendation — <i>solely</i> because Thule's EU safety sheet says "not suitable for
+  running". That is a <b>running</b> restriction, not a walking one, and Thule confirmed the stroller meets
+  ASTM F833 for jogging with the front wheel locked. For forest walking it does not apply; if you intend to
+  <i>run</i> with it, it does.
+</div>
+
+<h2 class="section"><span class="dot good"></span>Top picks — true downhill drag brake</h2>
+<p class="section-note">Pass all four requirements, with the strong form of the handbrake: a lever or twist-grip you modulate while walking. Ranked by overall fit. <b>Now seven models</b> — the last four were found in the second search pass and are listed after the original three. The ★/② order now follows the <b>average review grade</b> (table above): <b>Thule 9.1 → Ridge 8.6 → Terrain 7.4</b>. The <b>UPPAbaby Ridge has replaced the Mountain Buggy Terrain as ②</b> — it grades 1.2 points higher, costs less, and has the more adjustable brake.</p>
+
+<!-- THULE URBAN GLIDE 3 -->
 <div class="card pick">
   <div class="pickbar">★ Your pick</div>
-  <span class="rank top">Best ride quality</span>
+  <span class="rank top">Grade 9.1 · best brake-to-bulk balance</span>
+  <h3>Thule Urban Glide 3</h3>
+  <p class="price"><strong>from ~CHF 628</strong> (4mybaby.ch; Galaxus ~CHF 727–829 by colour) · in stock</p>
+  <div class="buy"><a href="https://www.galaxus.ch/de/s10/product/thule-urban-glide-3-single-kinderwagen-43877101">🛒 Buy at Galaxus</a><a href="https://www.4mybaby.ch/en/thule-urban-glide-3">4mybaby (from ~CHF 628)</a><a href="https://www.toppreise.ch/preisvergleich?such=thule+urban+glide+3">Compare CH prices</a></div>
+  <div class="crit">
+    <div class="c brake"><div class="lab">Handbrake</div><span class="verd pass">✅ Drag + foot park</span>
+      <div class="detail"><b>Twist-grip drag brake</b> centre of the bar for descents, <b>plus</b> a separate rocker foot parking brake. The manual lists both: "1 Handbrake … 20 Parking brake".</div></div>
+    <div class="c"><div class="lab">Forest trails</div><span class="verd pass">✅ Best</span><div class="detail"><b>3 wheels.</b> Pneumatic tyres, ~41 cm rear, full suspension — top off-roader here.</div></div>
+    <div class="c"><div class="lab">3-in-1</div><span class="verd warn">⚠️ Capable</span><div class="detail">Bassinet + car seat both sold separately (2-in-1 as sold). Budget accordingly.</div></div>
+    <div class="c"><div class="lab">Compact fold</div><span class="verd warn">⚠️ Long but flat</span><div class="detail">Folded 88 × 58 × 31 cm, 11.9 kg — flat, but long. <b>Open 104 × 69 × 98–115 cm</b> — widest here (69 cm); handle adjustable.</div></div>
+  </div>
+  <p class="why"><b>Why it takes the top spot:</b> of the three models with a real downhill brake, this is the
+  <b>cheapest, the lightest and the flattest-folding</b> — and it also has the best pure trail hardware.
+  The Terrain brakes better and the TFK is better built, but both cost substantially more and fold bigger.
+  <br><b>The compromises:</b> it is the widest thing here at 69 cm open (check your front door and shop
+  aisles), the fold is long and awkward for a small boot, and it is a 2-in-1 as sold — the bassinet and
+  car seat are both extra, so the real all-in figure is well above the CHF 628 sticker.</p>
+  <div class="colors"><div class="lab2">Available colours (5)</div><div class="swatches">
+    <div class="sw"><img src="images/thule-tinted-taupe.png" alt="Tinted Taupe" loading="lazy"><span class="cn">Tinted Taupe</span></div>
+    <div class="sw"><img src="images/thule-mist-green.png" alt="Mist Green" loading="lazy"><span class="cn">Mist Green</span></div>
+    <div class="sw"><img src="images/thule-dark-slate.png" alt="Dark Slate" loading="lazy"><span class="cn">Dark Slate</span></div>
+    <div class="sw"><img src="images/thule-mid-blue.png" alt="Mid Blue" loading="lazy"><span class="cn">Mid Blue</span></div>
+    <div class="sw"><img src="images/thule-black.jpg" alt="Black on Black" loading="lazy"><span class="cn">Black</span></div>
+  </div></div>
+  <p class="src">Sources:
+    <a href="https://www.thule.com/en-ch/strollers/jogging-strollers/thule-urban-glide-3-_-10101972">thule.com (CH)</a> ·
+    <a href="https://www.thule.com/-/s/approved/std.lang.all/59/96/1475996.pdf?rev=2.1">Official manual (PDF — lists handbrake + parking brake separately)</a> ·
+    <a href="https://www.babygearlab.com/reviews/getting-around/full-size-stroller/thule-urban-glide-3">BabyGearLab review</a></p>
+</div>
+
+<!-- UPPABABY RIDGE — NEW -->
+<div class="card pick2">
+  <div class="pickbar two">② Your 2nd pick</div>
+  <span class="rank alt">Grade 8.6 · strongest brake hardware under CHF 800</span>
+  <h3>UPPAbaby Ridge</h3>
+  <p class="price"><strong>CHF 559.35</strong> for <b>Jake</b> at 4mybaby (30% off list, <b>1 unit</b> shown) · CHF 659 Jake / CHF 729 Theo at bebeparadies · CHF 799 list at Galaxus</p>
+  <div class="buy"><a href="https://www.4mybaby.ch/en/uppababy-ridge-44177">🛒 4mybaby — Jake, CHF 559.35</a><a href="https://www.bebeparadies.ch/products/uppababy-ridge-kinderwagen-jake-charcoal">bebeparadies — Jake CHF 659</a><a href="https://www.bebeparadies.ch/products/uppababy-ridge-kinderwagen-theo">bebeparadies — Theo CHF 729</a><a href="https://www.galaxus.ch/de/s10/product/uppababy-ridge-kombikinderwagen-kinderwagen-66189193">Galaxus</a></div>
+  <div class="crit">
+    <div class="c brake"><div class="lab">Handbrake</div><span class="verd pass">✅ Disc drag + foot park</span>
+      <div class="detail"><b>160 mm disc brakes on both rear wheels</b>, cable-linked to a lever on the handlebar — mountain-bike hardware, the only discs here besides the TFKs. A <b>thumb wheel on each caliper</b> tunes it from gentle speed-bleed to near-instant stop. Separate foot pedal (red engage / green release) for parking.</div></div>
+    <div class="c"><div class="lab">Forest trails</div><span class="verd pass">✅ Strong</span>
+      <div class="detail"><b>3 wheels.</b> 30 cm front / <b>40 cm rear</b> — the biggest rear wheels on this page alongside the Terrain — never-flat EVA foam-filled (no punctures, no pump), two-stage suspension, lockable front swivel.</div></div>
+    <div class="c"><div class="lab">3-in-1</div><span class="verd warn">⚠️ Capable, both extra</span>
+      <div class="detail">UPPAbaby bassinet + adapters; car-seat adapters cover <b>Maxi-Cosi, Nuna, Cybex</b> (plus UPPAbaby Mesa/Aria). Sold as a 1-in-1; budget both add-ons.</div></div>
+    <div class="c"><div class="lab">Compact fold</div><span class="verd warn">⚠️ Tall block</span>
+      <div class="detail">Folded 47 × 66 × 93 cm, <b>13.2 kg</b>. One-hand fold that <b>stands on its own</b> — better in a hallway than in a small boot.</div></div>
+  </div>
+  <p class="why"><b>The find of this pass, and the value pick of the drag-brake group.</b> At CHF 799 it undercuts
+  the TFKs by CHF 300 and brings the most tunable brake here: real discs with per-caliper tension adjustment, so
+  you can set it soft for walking and firm for a loaded descent — plus a dedicated foot park brake, which the
+  Mono 3 lacks entirely.
+  <br><b>The compromises:</b> 13.2 kg and a 66 cm-wide, 93 cm-tall folded block put it near the Terrain on bulk,
+  the tyres are foam rather than true air (puncture-proof, but a shade less compliant over roots), and the seat
+  is a fixed forward-facing jogger seat — no parent-facing mode without the bassinet.
+  <br><b>⚠️ Generation check:</b> a <b>Ridge V2</b> exists as of 2026; Swiss listings still read plain "Ridge".
+  Ask which one you are getting — the brake and wheel package is the same, the seat and fabrics differ.</p>
+  <div class="colors"><div class="lab2">Colours — UPPAbaby names the fashion, not the shade; only <b>Jake</b> and <b>Theo</b> are actually in stock in CH</div><div class="swatches">
+    <div class="sw"><img src="images/ridge-jake.jpg" alt="Jake — charcoal on carbon frame" loading="lazy"><span class="cn">Jake<br>charcoal / carbon</span></div>
+    <div class="sw"><img src="images/ridge-theo.jpg" alt="Theo — dark taupe" loading="lazy"><span class="cn">Theo<br>dark taupe</span></div>
+    <div class="sw text">Reggie<br>slate blue — CH: back-order</div>
+    <div class="sw text">Bryce<br>white — CH: back-order</div>
+  </div></div>
+  <p class="why" style="margin-top:.6rem"><b>On "Ridge Jake" specifically:</b> Jake is the charcoal-grey seat fabric on the carbon
+  frame — the darkest, plainest of the four, and the one that hides forest-trail dirt best. It is also the
+  <b>cheapest way into the drag-brake group by a wide margin</b>: <b>CHF 559.35</b> at 4mybaby and CHF 659 at
+  bebeparadies, against CHF 729 for Theo and CHF 1,099 for either TFK. Two things to check before ordering:
+  4mybaby shows only <b>one unit</b> at that price, and the discount depth on the older fashions suggests these
+  are <b>V1 run-out</b> stock ahead of the V2 — fine if you want the buggy, worth knowing if you want the
+  current generation. <b>Reggie</b> (slate blue) and <b>Bryce</b> (white) are listed by babystar.ch/BeFox at
+  CHF 799 but show a <b>10–12 week</b> delivery, and the old babystar product URL now 404s after its move to
+  befox.ch — treat those two as not realistically available in CH right now.</p>
+  <p class="src">Sources:
+    <a href="https://uppababy.com/strollers/full-size/ridge-v2/">uppababy.com</a> ·
+    <a href="https://www.babygearlab.com/reviews/getting-around/jogging-stroller/uppababy-ridge">BabyGearLab — brake tested</a> ·
+    <a href="https://www.pushchairexpert.com/blogs/expert-reviews/uppababy-ridge-review">Pushchair Expert — 160 mm discs, thumb-wheel adjust</a> ·
+    <a href="https://uppababy.com/accessories/strollers-accessories/ridge-maxi-cosi-adapter/">Maxi-Cosi / Nuna / Cybex adapters</a> ·
+    <a href="https://www.bebeparadies.ch/collections/uppababy/ridge">bebeparadies — CH colour line-up</a></p>
+</div>
+
+<!-- MOUNTAIN BUGGY TERRAIN -->
+<div class="card">
+  <span class="rank alt">Grade 7.4 · best off-road · bulkiest</span>
+  <h3>Mountain Buggy Terrain 3.0</h3>
+  <p class="price"><strong>CHF 829</strong> (Galaxus) · <b>CHF 746.10</b> at Orchestra.ch — cheapest found · + carrycot plus CHF 269 + adapter</p>
+  <div class="buy"><a href="https://www.orchestra.ch/en/product-strollers-stroller-mountain-buggy-terrain-3-0-stroller-graphite-c18-p102310.php">🛒 Orchestra.ch — CHF 746.10</a><a href="https://www.galaxus.ch/de/s10/product/mountain-buggy-terrain-30-kinderwagen-9472805">Galaxus (CHF 829)</a><a href="https://www.4mybaby.ch/en/mountain-buggy-terrain-3.0-22550">4mybaby</a><a href="https://www.toppreise.ch/browse?q=Mountain+Buggy+terrain+3.0">Compare CH prices</a></div>
+  <div class="crit">
+    <div class="c brake"><div class="lab">Handbrake</div><span class="verd pass">✅ Best setup</span>
+      <div class="detail"><b>Hand-operated active drag brake with a tension adjustor</b> — loosen for smooth speed bleed, tighten for stronger stopping — <b>plus</b> a separate foot park brake. The only model here with both, each doing its own job properly.</div></div>
+    <div class="c"><div class="lab">Forest trails</div><span class="verd pass">✅ Best</span>
+      <div class="detail">True air-filled bias-ply tyres. Ships with <b>both</b> rear wheel sets — 16" off-road and 12" urban, swappable. 3-mode front swivel lock, rear suspension.</div></div>
+    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Capable</span>
+      <div class="detail">Carrycot Plus <b>CHF 269</b> (flat → incline → parent-facing seat) + Maxi-Cosi-style adapter. Fits MB protect, Maxi-Cosi CabrioFix/Pebble, Cybex Aton.</div></div>
+    <div class="c"><div class="lab">Compact fold</div><span class="verd fail">❌ Bulkiest</span>
+      <div class="detail">Folded 93 × 63 × 39 cm, <b>13.5 kg</b> — the largest and heaviest survivor. This is the one requirement it genuinely strains.</div></div>
+  </div>
+  <p class="why"><b>The brake you actually want, on the best off-road chassis.</b> The tension-adjustable drag
+  brake plus a dedicated foot park brake is the most complete braking setup on this page, and the
+  two-wheelset trick means one buggy covers both the trail and the city.
+  <br><b>Why it isn't #1:</b> at 93 × 63 × 39 cm and 13.5 kg folded it fails the "compact" requirement more
+  than any other survivor — it is a big object in a boot — and once you add the CHF 269 carrycot and an
+  adapter you are past <b>CHF 1,050</b> before the car seat. Take it over the Thule if trail gradient and
+  brake quality outrank boot space.
+  <br><b>⚠️ Generation check:</b> a <b>Terrain V4 (2026)</b> is now listed by non-Swiss retailers while CH
+  shops still sell the 3.0 — the CHF 746 Orchestra price may be run-out pricing on the superseded model.
+  Confirm which generation you are buying, and whether waiting for V4 stock makes sense.</p>
+  <div class="colors"><div class="lab2">Colours — Graphite / Onyx in CH (photos not yet downloaded for this model)</div><div class="swatches">
+    <div class="sw text">Graphite</div>
+    <div class="sw text">Onyx / Black</div>
+  </div></div>
+  <p class="src">Sources:
+    <a href="https://mountainbuggy.com/products/terrain">mountainbuggy.com</a> ·
+    <a href="https://support.mountainbuggy.com/blogs/faq/the-handbrake-on-my-terrain-duet-does-not-stop-the-buggy">MB support — drag brake vs. park brake</a> ·
+    <a href="https://us.mountainbuggy.com/car-seat-adapter-matrix">Car-seat adapter matrix</a> ·
+    <a href="https://www.galaxus.ch/de/s10/product/mountain-buggy-terrain-carrycot-plus-tragewanne-babykorb-9503865">Carrycot Plus · CHF 269</a></p>
+</div>
+
+<!-- TFK MONO 3 -->
+<div class="card">
+  <span class="rank alt">Premium hardware · priciest</span>
+  <h3>TFK Mono 3</h3>
+  <p class="price"><strong>CHF 1,099</strong> combi (frame-only ~CHF 730 at BabyOne) · babycenterschweiz.ch, in stock</p>
+  <div class="buy"><a href="https://www.babycenterschweiz.ch/kinderwagen/tfk/tfk-kinderwagen/tfk-mono3-kombi-kinderwagen-mit-luftraedern.html">🛒 Buy at babycenterschweiz</a></div>
+  <div class="crit">
+    <div class="c brake"><div class="lab">Handbrake</div><span class="verd pass">✅ One lever, both jobs</span>
+      <div class="detail">Patented <b>"Lauf- und Feststellbremse am Schieber"</b> — running <i>and</i> parking brake in one one-handed lever; a grey button locks it for parking. <b>Weber disc brakes</b> on the rear axle. <b>No foot brake at all.</b></div></div>
+    <div class="c"><div class="lab">Forest trails</div><span class="verd pass">✅ Pass</span><div class="detail">3-wheel all-terrain, ~30 cm Schwalbe pneumatic tyres, individually sprung — TFK names forest trails directly.</div></div>
+    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Capable</span><div class="detail">Carrycot + seat in box; true 3-in-1 via the TFK Group 0 adapter + a compatible car seat (Maxi-Cosi/Cybex/Nuna).</div></div>
+    <div class="c"><div class="lab">Compact fold</div><span class="verd warn">⚠️ Wheels-off</span><div class="detail">Folded 92 × 57 × 43 cm (74 × 50 × 30 wheels-off), ~13.7 kg. <b>Open 120 × 57 × 111–115 cm</b> — longest here (120 cm); narrowest (57 cm).</div></div>
+  </div>
+  <p class="why"><b>The best-engineered brake, on the most expensive buggy.</b> Disc brakes and a single lever
+  that handles both dragging and parking is the cleanest solution here — nothing to reach for with your foot.
+  <br><b>Why it's third:</b> <b>CHF 1,099</b>, roughly 75% more than the Thule, and it is the longest thing
+  here open (120 cm). Also note the flip side of the elegant single lever: <b>there is no foot brake</b>, so
+  if you like stamping a pedal on instinct when you stop, this will feel wrong.
+  <br><small><i>Brake detail (disc not drum, no foot brake) comes from the TFK manual and retailer specs as
+  reported via search — the manual PDF could not be opened directly. Worth confirming in the shop.</i></small></p>
+  <p class="src"><a href="https://tfk-buggy.com/en/tfk-mono3/SW10017">tfk-buggy.com</a> · <a href="https://tfk-buggy.com/media/3a/69/55/1765197306/Mono3%20-%20Mono4%20-%20Pro%202509.pdf?ts=1765197306">Official manual (PDF)</a> · <a href="https://tfk-buggy.com/en/tfk-group-0-car-seat-adapter-tfk-pro-mono3-mono4-mono2/T-006-G0-A">Group 0 adapter</a></p>
+</div>
+
+<!-- TFK MONO4 — NEW -->
+<div class="card">
+  <span class="rank alt">NEW · the 4-wheel Mono 3</span>
+  <h3>TFK mono4</h3>
+  <p class="price"><strong>CHF 1,099</strong> combi (babycenterschweiz.ch — <b>in stock, 1 day</b>) · also bebeparadies.ch, macbabykriens.ch</p>
+  <div class="buy"><a href="https://www.babycenterschweiz.ch/kinderwagen/tfk/tfk-kinderwagen/tfk-mono4-kombi-kinderwagen-mit-luftraedern.html">🛒 Buy at babycenterschweiz (CHF 1,099)</a><a href="https://www.bebeparadies.ch/products/tfk-mono-4-kombi-kinderwagen-mit-luftkammerrad-set">bebeparadies</a><a href="https://macbabykriens.ch/p/tfk-mono-4">Mac Baby Kriens</a></div>
+  <div class="crit">
+    <div class="c brake"><div class="lab">Handbrake</div><span class="verd pass">✅ One lever, both jobs</span>
+      <div class="detail">The Mono 3's brake on four wheels: a <b>hand lever on the pusher with an integrated parking lock</b>, acting on <b>M-Brake rear disc brakes on both sides</b>. Drag it while walking, press the lock to park. No foot brake.</div></div>
+    <div class="c"><div class="lab">Forest trails</div><span class="verd pass">✅ Strong</span>
+      <div class="detail"><b>4 wheels.</b> Four genuine <b>Schwalbe air tyres</b> (air-chamber version also sold), individual suspension on <i>each</i> wheel, swivel-lockable front pair. More stable under load than a 3-wheeler.</div></div>
+    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Best-value route</span>
+      <div class="detail">Combi unit (carrycot that converts to a seat, both directions) <b>in the box</b> + TFK Group 0 adapter <b>CHF 59.90</b> for Maxi-Cosi, Cybex, Britax-Römer, Recaro, BeSafe. Car seat is the only extra.</div></div>
+    <div class="c"><div class="lab">Compact fold</div><span class="verd warn">⚠️ Wheels-off</span>
+      <div class="detail">Folded 92 × 57 × 48 cm with wheels, <b>74 × 50 × 46 cm without</b> (all four pop off), <b>13.7 kg</b>. Handle 76–124 cm — the widest adjustment here.</div></div>
+  </div>
+  <p class="why"><b>If you want the Mono 3's brake but not a three-wheeler, this is it — same price, same lever,
+  one more wheel.</b> Four sprung Schwalbe air tyres is genuinely more capable on rutted ground than most
+  3-wheelers, and the combi unit in the box makes the CHF 1,099 look better than the Mono 3's does: carrycot
+  included, only the adapter and car seat to add.
+  <br><b>The compromises:</b> same as its sibling — no foot brake at all, 13.7 kg, and a 92 cm folded length
+  unless you pull the wheels off every time. Four wheels also means four things to store.</p>
+  <p class="src">Sources:
+    <a href="https://tfk-buggy.com/tfk-mono4-2-in-1-kombi-kinderwagen/T-M4-KA-610-A">tfk-buggy.com</a> ·
+    <a href="https://tfk-buggy.com/media/3a/69/55/1765197306/Mono3%20-%20Mono4%20-%20Pro%202509.pdf?ts=1765197306">Official manual (Mono3 / Mono4 / Pro, PDF)</a> ·
+    <a href="https://www.babycenterschweiz.ch/kinderwagen/tfk/tfk-kinderwagen/tfk-mono4-kombi-kinderwagen-mit-luftraedern.html">babycenterschweiz — CH price &amp; specs</a></p>
+</div>
+
+<!-- NATURKIND LUX EVO mit HB — NEW -->
+<div class="card">
+  <span class="rank alt">NEW · cheapest handbrake pram with carrycot included</span>
+  <h3>Naturkind Lux Evo <span style="font-weight:500">mit Handbremse (HB)</span></h3>
+  <p class="price"><strong>CHF 719</strong> (Galaxus) · also pandakindermoebel.ch, holz-spielwaren.ch, ecofamily.ch</p>
+  <div class="buy"><a href="https://www.galaxus.ch/de/s10/product/naturkind-kinderwagen-lux-evo-mit-hb-jade-kinderwagen-23084403">🛒 Buy at Galaxus (Jade, CHF 719)</a><a href="https://www.galaxus.ch/de/s10/product/naturkind-kinderwagen-lux-evo-mit-hb-panther-kinderwagen-23084398">Galaxus (Panther)</a><a href="https://pandakindermoebel.ch/naturkind/kinderwagen-lux-evo-mit-hb-jade">pandakindermoebel.ch</a></div>
+  <div class="crit">
+    <div class="c brake"><div class="lab">Handbrake</div><span class="verd pass">✅ Bicycle-style drag</span>
+      <div class="detail">A <b>bicycle-type lever on the bar</b> that brakes the rear wheels — squeeze it to hold the pram back on a descent, on top of the normal rear parking brake. <b>⚠️ Order the "mit HB" variant:</b> Naturkind's handbrake <b>cannot be retrofitted</b> later.</div></div>
+    <div class="c"><div class="lab">Forest trails</div><span class="verd warn">⚠️ Good, not jogger-grade</span>
+      <div class="detail"><b>4 wheels.</b> Four large puncture-proof <b>Solight Ecco</b> wheels (foam-core, not air), suspension front <i>and</i> rear, swivel-lockable front. Fine for gravel, grass and packed forest paths; less tyre than the Thule/Terrain/Ridge for roots and ruts.</div></div>
+    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Capable</span>
+      <div class="detail">Sold as carrycot/Babykorb + rotatable sport seat; <b>universal car-seat adapter</b> covers Maxi-Cosi, Cybex, BeSafe, Recaro, Joie, Avionaut, Swandoo and more.</div></div>
+    <div class="c"><div class="lab">Compact fold</div><span class="verd warn">⚠️ Wide</span>
+      <div class="detail">Folded 87 × 64 × 47 cm, one-hand fold. <b>64 cm wide</b> — second-widest here. Naturkind doesn't publish a frame weight; expect the ~14 kg class, so weigh it in the shop if carrying matters.</div></div>
+  </div>
+  <p class="why"><b>The cheapest way to get a real handbrake <i>and</i> a carrycot in the same box in
+  Switzerland — CHF 719, roughly CHF 380 under the TFKs.</b> Austrian-made, marketed on pollutant-free
+  materials, cork handle, reversible seat unit; the rotating seat means parent-facing without buying anything.
+  <br><b>The compromises:</b> foam wheels rather than air, a 64 cm width, no published weight, and a brand with
+  a thinner Swiss service network than Thule or Mountain Buggy. And the handbrake is a build-time decision —
+  buy the wrong variant and you cannot add it later.</p>
+  <p class="src">Sources:
+    <a href="https://www.naturkind.com/en/products/lux-evo">naturkind.com</a> ·
+    <a href="https://baby-garage.de/de/naturkind-handbremse-fuer-lux-evo">Handbrake option — "not retrofittable"</a> ·
+    <a href="https://www.galaxus.ch/de/s10/product/naturkind-kinderwagen-lux-evo-mit-hb-jade-kinderwagen-23084403">Galaxus — CH price &amp; dimensions</a></p>
+</div>
+
+<!-- HARTAN RACER GTS — NEW -->
+<div class="card">
+  <span class="rank alt">NEW · classic DACH combi · priciest, lightest-duty wheels</span>
+  <h3>Hartan Racer GTS <span style="font-weight:500">mit Handbremse</span></h3>
+  <p class="price"><strong>~CHF 1,698</strong> set incl. Falttragetasche (bebeparadies.ch) · Galaxus by colour · retrofit brake kit sold separately</p>
+  <div class="buy"><a href="https://www.bebeparadies.ch/collections/kombi-kinderwagen/handbremse">🛒 bebeparadies — Racer GTS mit Handbremse</a><a href="https://www.galaxus.ch/de/s10/product/hartan-racer-gts-mit-handbremse-und-falttragetasche-kinderwagen-39232088">Galaxus</a><a href="https://hartan.de/en/products/racer-gts-with-trend-folding-carrycot-2">hartan.de</a></div>
+  <div class="crit">
+    <div class="c brake"><div class="lab">Handbrake</div><span class="verd pass">✅ Deceleration brake</span>
+      <div class="detail">Hartan's <b>Verzögerungs-Handbremse</b> — a lever in the middle of the push bar you hold to bleed off speed downhill, so you aren't taking the whole weight on your arms. <b>Factory option</b> ("mit Handbremse" SKUs) and also a <b>retrofit kit</b> for Racer GTS/GTX, R1 GTS/GTX and Racer GT. Standard foot brake stays.</div></div>
+    <div class="c"><div class="lab">Forest trails</div><span class="verd warn">⚠️ Light trails only</span>
+      <div class="detail"><b>4 wheels.</b> Puncture-proof foam air-chamber wheels, sprung front <i>and</i> rear axle, front pair swivel-lockable (green → red) for field and forest paths. But the front wheels are ~<b>23.4 cm</b> — the smallest of any qualifier here. Gravel and packed dirt yes; rooty singletrack is asking a lot.</div></div>
+    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Capable</span>
+      <div class="detail">Set ships with the <b>Falttragetasche</b> (folding carrycot, mattress + cover) and sport seat; Hartan <b>click adapter Art. 9912</b> takes Maxi-Cosi CabrioFix / Pebble / Coral / Rock.</div></div>
+    <div class="c"><div class="lab">Compact fold</div><span class="verd warn">⚠️ Wide-ish, wheels off</span>
+      <div class="detail">Folds to max <b>58 cm width</b>; all four wheels release at the push of a button for the boot. <b>~15 kg</b> as a complete pram (10.8 kg is quoted for lighter configurations — weigh the one you're buying).</div></div>
+  </div>
+  <p class="why"><b>Included for completeness: it does satisfy all four requirements, and it is the one
+  traditional Swiss-shop Kombikinderwagen on this page that does.</b> If you want a classic German pram with a
+  proper downhill brake and a carrycot in the box, from a dealer network that will service it, this is that
+  buggy.
+  <br><b>Why it ranks last in this group:</b> at ~CHF 1,698 it is more than twice the UPPAbaby Ridge, and its
+  23.4 cm foam front wheels are the weakest trail hardware of any qualifier — you are paying a premium for
+  finish and dealer support, not capability. <b>Check the SKU carefully:</b> most Racer GTS listings are
+  <i>without</i> the brake; the handbrake is a separate variant or a retrofit part.</p>
+  <p class="src">Sources:
+    <a href="https://hartan.de/en/products/racer-gts-with-trend-folding-carrycot-2">hartan.de — Racer GTS</a> ·
+    <a href="https://www.kinderwagen-ersatzteil-profi.com/1x-hartan-bremse-handbremse-fuer-alle-racer-gts-racer-gtx-r1-gts-r1-gtx-und-racer-gt-nachruestset-fuer-den-umbau-zum-kinderwagen-mit-handbremse">Retrofit handbrake kit</a> ·
+    <a href="https://www.babyartikel.de/magazin/hartan-racer-gts-kinderwagen-test-erfahrungen">babyartikel.de — wheel sizes, brake in use</a> ·
+    <a href="https://www.bebeparadies.ch/products/hartan-kinderwagen-racer-gts-mit-handbremse-214-belly-button-mit-falttasche">bebeparadies — CH price</a></p>
+</div>
+
+<h2 class="section"><span class="dot mid"></span>Also qualify — but hand <em>parking</em> brake only</h2>
+<p class="section-note">These have a lever on the handlebar, so they meet the requirement as written — but it locks the wheels when stopped and gives you <b>no speed control on a descent</b>. Choose from this group only if the handbrake is about convenience rather than hills.</p>
+
+<!-- MOUNTAIN BUGGY URBAN JUNGLE -->
+<div class="card compact">
+  <span class="rank alt">Best ride quality · parking brake only</span>
   <h3>Mountain Buggy Urban Jungle</h3>
   <p class="price"><strong>~CHF 628–659</strong> buggy-only (Manor / Galaxus — mostly sold out, verify stock) · <b>confirmed in stock:</b> smart-baby.ch 2-in-1 Black <strong>CHF 769</strong> (incl. soft carrycot)</p>
   <div class="buy"><a href="https://smart-baby.ch/products/kopie-von-kinderwagen-mountain-buggy-urban-jungle-2in1-black">🛒 Buy 2-in-1 · smart-baby.ch (CHF 769)</a><a href="https://www.4mybaby.ch/en/mountain-buggy-urban-jungle-3.0-22393">4mybaby (buggy)</a><a href="https://www.toppreise.ch/prod_385598.html">Compare CH prices</a></div>
   <div class="crit">
+    <div class="c brake warn"><div class="lab">Handbrake</div><span class="verd warn">⚠️ Parking only</span>
+      <div class="detail">Cable-operated <b>"go / stop handbrake"</b>, standard on 2015+ models — a pin locking into the wheel hub. <b>No downhill drag function</b>, and no foot brake either; this lever is the only brake.</div></div>
     <div class="c"><div class="lab">Forest trails</div><span class="verd pass">✅ Pass</span>
       <div class="detail">~30 cm air-filled tyres + rear suspension, 3-wheel lockable front. Proper all-terrain frame.</div></div>
     <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Capable</span>
       <div class="detail">Carrycot Plus (CHF 134) + Maxi-Cosi/Cybex/Nuna clip adapter (~CHF 40), both in stock at 4mybaby. Car seat extra.</div></div>
     <div class="c"><div class="lab">Compact fold</div><span class="verd warn">⚠️ Moderate</span>
-      <div class="detail">Folded 33 × 63 × 89 cm, 11 kg. <b>Open 83 × 63 × 116 cm</b> (handle adj. 87–120). One-hand fold, taller than Vision X / GT2.</div></div>
+      <div class="detail">Folded 33 × 63 × 89 cm, 11 kg. <b>Open 83 × 63 × 116 cm</b> (handle adj. 87–120). One-hand fold.</div></div>
   </div>
-  <p class="hb">🖐️ Handbrake: <b>Yes</b> — cable hand-lever (bicycle-style) for downhill control.</p>
-  <p class="why"><b>The premium ride:</b> true air-filled all-terrain with the best build quality here, and in
-  Europe it's commonly sold pre-bundled with the carrycot. Costs more once assembled and folds bigger.
-  <br><b>Siblings:</b> <i>Terrain</i> (~41 cm wheels, strongest off-road but bulkiest/heaviest, ~CHF 830) ·
-  <i>Swift</i> (smallest fold 72 cm/9 kg but ~25 cm wheels, lighter-duty).</p>
+  <p class="why"><b>Demoted from the top spot by the new requirement.</b> This page previously credited it with a
+  bicycle-style downhill lever; that was an error — Mountain Buggy's own spec says "go / stop handbrake" and
+  their support desk describes a cable-and-pin parking lock. It remains the nicest <i>ride</i> in the list
+  and the cheapest route to a Mountain Buggy, but on a steep wet trail you would be holding it back with
+  your arms.
+  <br><b>If you like this buggy and want the real brake, the Terrain is the same brand's answer</b> — that is
+  precisely the feature Mountain Buggy uses to separate the two models.
+  <br><b>Sibling:</b> <i>Swift</i> (smallest fold 72 cm/9 kg but ~25 cm wheels, lighter-duty; same go/stop handbrake).</p>
   <p class="why" style="margin:.6rem 0 .2rem"><b>Complete the 3-in-1 in CH</b> (both verified in stock at 4mybaby): rigid Carrycot Plus <b>CHF 134</b> + Maxi-Cosi/Cybex/Nuna clip adapter <b>~CHF 40</b>, plus your infant car seat. Buggy + carrycot + adapter ≈ <b>CHF 800–830</b> before the seat.</p>
   <div class="buy"><a href="https://www.4mybaby.ch/en/mountain-buggy-carrycot-plus-urban-jungle-and-terrain-22552">🛒 Carrycot Plus · CHF 134</a><a href="https://www.4mybaby.ch/en/mountain-buggy-urban-jungle-and-terrain-adapter-maxi-cosi-22590">🛒 Adapter · ~CHF 40</a></div>
   <div class="colors"><div class="lab2">Available colours (4) — current line is Black / Silver / Berry; only <b>Black</b> in stock in CH now</div><div class="swatches">
@@ -169,82 +537,33 @@
     <div class="sw"><img src="images/urban-jungle-nautical.jpg" alt="Nautical (older)" loading="lazy"><span class="cn">Nautical (older)</span></div>
   </div></div>
   <p class="src">Sources:
-    <a href="https://mountainbuggy.com/products/urban-jungle">mountainbuggy.com</a> ·
-    <a href="https://smart-baby.ch/products/kinderwagen-mountain-buggy-urban-jungle-2in1-black">smart-baby.ch</a> ·
-    <a href="https://us.mountainbuggy.com/car-seat-adapter-matrix">Car-seat adapter matrix</a></p>
-</div>
-
-<!-- LIONELO (② 2nd pick) -->
-<div class="card compact pick2">
-  <div class="pickbar two">② Your 2nd pick</div>
-  <span class="rank alt">Boxed 3-in-1 · bulky fold</span>
-  <h3>LIONELO Amber 3-in-1</h3>
-  <p class="price"><strong>CHF 360</strong> · Galaxus (&gt;10 in stock) · ~CHF 292–317 via Amazon.de / baby-walz</p>
-  <div class="buy"><a href="https://www.galaxus.ch/de/s10/product/lionelo-amber-3in1-kinderwagen-22858175">🛒 Buy at Galaxus (CH)</a><a href="https://www.amazon.de/-/en/dp/B0FZTJDT96">Amazon.de (cheaper)</a></div>
-  <div class="crit">
-    <div class="c"><div class="lab">Forest trails</div><span class="verd pass">✅ Pass</span><div class="detail">4 pneumatic treaded wheels (rear ~25 cm), dual (front + rear) suspension.</div></div>
-    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Boxed</span><div class="detail">Astrid i-Size car seat included in the box.</div></div>
-    <div class="c"><div class="lab">Compact fold</div><span class="verd warn">⚠️ Bulky</span><div class="detail">Folded ~38 × 60 × 85–91 cm, ~12 kg, wheels fixed. <b>Open 92 × 60 × 111 cm</b> (handle not adjustable).</div></div>
-  </div>
-  <p class="hb">🖐️ Handbrake: <b>Unverified</b> — sources list only a "central brake"; foot vs. hand unconfirmed.</p>
-  <p class="why">Only sub-€400 option with the car seat truly in the box <i>and</i> pneumatic tyres — the fold is its one weakness. Best if you want everything included and have a mid/large trunk.</p>
-  <div class="colors"><div class="lab2">Available colours (5)</div><div class="swatches">
-    <div class="sw"><img src="images/amber-grey-stone.webp" alt="Grey Stone" loading="lazy"><span class="cn">Grey Stone</span></div>
-    <div class="sw"><img src="images/amber-blue-navy.webp" alt="Blue Navy" loading="lazy"><span class="cn">Blue Navy</span></div>
-    <div class="sw"><img src="images/amber-black-onyx.webp" alt="Black Onyx" loading="lazy"><span class="cn">Black Onyx</span></div>
-    <div class="sw"><img src="images/amber-grey-graphite.webp" alt="Grey Graphite" loading="lazy"><span class="cn">Grey Graphite</span></div>
-    <div class="sw"><img src="images/amber-pink-rose.webp" alt="Pink Rose" loading="lazy"><span class="cn">Pink Rose</span></div>
-  </div></div>
-  <p class="src"><a href="https://strollberry.com/strollers/lionelo-amber/">Strollberry</a> · <a href="https://www.amazon.de/-/en/dp/B0FZTJDT96">Amazon.de</a></p>
-</div>
-
-<!-- HAUCK VISION X -->
-<div class="card">
-  <span class="rank top">Best value all-rounder</span>
-  <h3>Hauck Vision X Trio Set</h3>
-  <p class="price"><strong>CHF 474.90</strong> (3-in-1 Black; 4-in-1 i-Size ~CHF 569.90) · Galaxus, in stock</p>
-  <div class="buy"><a href="https://www.galaxus.ch/de/s10/product/hauck-3in1-kinderwagen-set-vision-x-trio-set-black-kinderwagen-54323128">🛒 Buy at Galaxus</a></div>
-  <div class="crit">
-    <div class="c"><div class="lab">Forest trails</div><span class="verd warn">⚠️ Light only</span>
-      <div class="detail"><b>4 wheels.</b> All-terrain puncture-proof wheels (rear 26 cm) + suspension, but rubber — <b>not true pneumatic</b>. Great for paths/gravel, less cushioned on rough ground.</div></div>
-    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Boxed</span>
-      <div class="detail">Carrycot + reversible seat + <b>Drive N Care i-Size car seat + Maxi-Cosi adapter all in-box</b>.</div></div>
-    <div class="c"><div class="lab">Compact fold</div><span class="verd pass">✅ Smallest</span>
-      <div class="detail">Folded 71 × 58 × 32 cm — the most compact here; one-hand, frame 6.4 kg. <b>Open 94 × 58 × 104.5 cm</b> (handle not adjustable).</div></div>
-  </div>
-  <p class="hb">🖐️ Handbrake: <b>No</b> — foot parking brake only.</p>
-  <p class="why"><b>Why #1:</b> the cleanest resolution of "true 3-in-1 <i>and</i> compact fold" — and the
-  cheapest way there (~€300, available to you on galaxus.ch). The only compromise is trail depth: the
-  rubber wheels are for light forest paths, not serious off-road. If your trails are gentle, this is the pick.</p>
-  <div class="colors"><div class="lab2">Available colours (4)</div><div class="swatches">
-    <div class="sw"><img src="images/vision-x-melange-black.jpg" alt="Melange Black" loading="lazy"><span class="cn">Melange Black</span></div>
-    <div class="sw"><img src="images/vision-x-melange-grey.jpg" alt="Melange Grey" loading="lazy"><span class="cn">Melange Grey</span></div>
-    <div class="sw"><img src="images/vision-x-melange-beige.jpg" alt="Melange Beige" loading="lazy"><span class="cn">Melange Beige</span></div>
-    <div class="sw"><img src="images/vision-x-melange-rose.jpg" alt="Melange Rose" loading="lazy"><span class="cn">Melange Rose</span></div>
-  </div></div>
-  <p class="src">Sources:
-    <a href="https://www.babyartikel.de/en/prod/hauck-3in1-stroller-set-vision-x-trio-set-black-incl-i-size-infant-car-seat-drive-n-care-xxl-accessory-package">babyartikel.de</a> ·
-    <a href="https://www.galaxus.ch/en/s10/product/hauck-kinderwagen-3-in-1-4in1-kinderwagen-set-vision-x-trio-set-inkl-i-size-0-months-4-years-pushcha-44692013">galaxus.ch</a></p>
+    <a href="https://eu.mountainbuggy.com/shop/urban-jungle-buggy-18101">mountainbuggy.com (EU) — "go / stop handbrake"</a> ·
+    <a href="https://support.mountainbuggy.com/blogs/faq/my-mountain-buggy-hand-brake-isnt-working-as-expected">MB support — cable/pin mechanism</a> ·
+    <a href="https://smart-baby.ch/products/kinderwagen-mountain-buggy-urban-jungle-2in1-black">smart-baby.ch</a></p>
 </div>
 
 <!-- CITY MINI GT2 -->
-<div class="card">
-  <span class="rank top">Best fold + genuine all-terrain</span>
+<div class="card compact">
+  <span class="rank alt">Best fold · parking brake only</span>
   <h3>Baby Jogger City Mini GT2</h3>
   <p class="price"><strong>~CHF 570</strong> (single) · techstudio.ch / Galaxus, in stock</p>
   <div class="buy"><a href="https://www.galaxus.ch/de/s10/product/babyjogger-city-mini-gt-2-kinderwagen-35334866">🛒 Buy at Galaxus</a><a href="https://www.toppreise.ch/preisvergleich?such=baby+jogger+city+mini+gt2">Compare CH prices</a></div>
   <div class="crit">
+    <div class="c brake warn"><div class="lab">Handbrake</div><span class="verd warn">⚠️ Parking only</span>
+      <div class="detail">Baby Jogger's spec: <b>"hand-operated parking brake … within arm's reach"</b> — a ratcheting lever on the upper frame. Single-action lock; <b>no drag function</b>, no foot brake.</div></div>
     <div class="c"><div class="lab">Forest trails</div><span class="verd pass">✅ Pass</span>
       <div class="detail">3-wheel all-terrain, never-flat "forever-air" rubber tyres (~22 cm), all-wheel suspension.</div></div>
     <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Capable</span>
       <div class="detail">Carrycot (~£244, adapters incl.) + car-seat adapters (Maxi-Cosi, Cybex, etc.) available. Both bought separately.</div></div>
     <div class="c"><div class="lab">Compact fold</div><span class="verd pass">✅ Best</span>
-      <div class="detail">One-hand auto-lock fold 78 × 65 × 26.5 cm, 10.3 kg (lightest, self-standing). <b>Open 111.5 × 61.5 × 119 cm</b> (handle adjustable).</div></div>
+      <div class="detail">One-hand auto-lock fold 78 × 65 × 26.5 cm, <b>10.3 kg</b> — lightest and self-standing. <b>Open 111.5 × 61.5 × 119 cm</b>.</div></div>
   </div>
-  <p class="hb">🖐️ Handbrake: <b>Yes</b> — hand parking-lock on the handle (not a downhill lever).</p>
-  <p class="why"><b>Now a top pick under the relaxed rule:</b> best fold + lightest + genuine all-terrain, and
-  it <i>can</i> become a full 3-in-1. Trade-off: you assemble it — budget beyond the ~€400 sticker for the
-  carrycot (and a car seat + adapter). Choose this if a compact, light fold matters most.</p>
+  <p class="why"><b>The compact-fold answer, if you can live with a parking-only lever.</b> Still the best fold
+  and the lightest thing on the page by a clear margin, and its ~22 cm never-flat tyres are the least
+  capable of the survivors off-road. It clears the handbrake bar on a technicality: the lever is
+  hand-operated, but it is a go/stop lock.
+  <br><b>Pick it if</b> the handbrake was about not wanting to stamp a pedal, and boot space and weight
+  dominate. <b>Skip it if</b> the handbrake was about hills.</p>
   <div class="colors"><div class="lab2">Available colours (5)</div><div class="swatches">
     <div class="sw"><img src="images/gt2-opulent-black.jpg" alt="Opulent Black" loading="lazy"><span class="cn">Opulent Black</span></div>
     <div class="sw"><img src="images/gt2-stone-grey.jpg" alt="Stone Grey" loading="lazy"><span class="cn">Stone Grey</span></div>
@@ -253,189 +572,210 @@
     <div class="sw"><img src="images/gt2-pike.jpg" alt="Pike" loading="lazy"><span class="cn">Pike</span></div>
   </div></div>
   <p class="src">Sources:
-    <a href="https://www.babyjogger.eu/en/stroller/all-terrain/city-mini-gt2-526">babyjogger.eu</a> ·
+    <a href="https://www.babyjogger.eu/en/stroller/all-terrain/city-mini-gt2-526">babyjogger.eu — "hand-operated parking brake"</a> ·
+    <a href="https://www.baby-jogger.pl/uploads/manual/City%20Mini%20GT%202.pdf">Official manual (PDF)</a> ·
     <a href="https://www.babyjogger.eu/en/accesories/city-mini-2/city-mini-gt2/city-elite-2-carrycot">Carrycot</a></p>
 </div>
 
-<h2 class="section"><span class="dot mid"></span>Also strong — each with one clear compromise</h2>
-<p class="section-note">Meet the requirements but lose to the picks above on one axis (trail depth, fold size, or price).</p>
-
-<!-- SATURN R -->
-<div class="card compact">
-  <span class="rank alt">Boxed 3-in-1 · best trails of the sets</span>
-  <h3>Hauck Saturn R Trio Set</h3>
-  <p class="price"><strong>CHF 459.90</strong> · Galaxus, in stock</p>
-  <div class="buy"><a href="https://www.galaxus.ch/de/s10/product/hauck-3in1-kinderwagen-set-saturn-r-trio-set-inkl-kinderwagen-54323125">🛒 Buy at Galaxus</a></div>
-  <div class="crit">
-    <div class="c"><div class="lab">Forest trails</div><span class="verd pass">✅ Pass</span><div class="detail"><b>4 wheels.</b> Air-chamber wheels + suspension, "convincing off-road".</div></div>
-    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Boxed</span><div class="detail">Maxi-Cosi i-Size car seat + adapters in-box.</div></div>
-    <div class="c"><div class="lab">Compact fold</div><span class="verd warn">⚠️ Moderate</span><div class="detail">Folded 85 × 59 × 39 cm (bigger than Vision X). <b>Open 87 × 59 × 99 cm</b> (handle adj. 98–105).</div></div>
-  </div>
-  <p class="hb">🖐️ Handbrake: <b>No</b> — foot parking brake only.</p>
-  <p class="why">Step up from the Vision X when real trail comfort matters more than the smallest fold — better wheels and a Maxi-Cosi seat included, at the top of budget.</p>
-  <div class="colors"><div class="lab2">Available colours (2)</div><div class="swatches">
-    <div class="sw"><img src="images/saturn-r-melange-black.jpg" alt="Melange Black" loading="lazy"><span class="cn">Melange Black</span></div>
-    <div class="sw"><img src="images/saturn-r-caviar-stone.jpg" alt="Caviar Stone" loading="lazy"><span class="cn">Caviar Stone</span></div>
-  </div></div>
-  <p class="src"><a href="https://www.babyartikel.de/en/prod/hauck-3in1-stroller-set-saturn-r-trio-set-incl-maxi-cosi-i-size-cabriofix-adapter-free-hanging-toy-rattle-ball-melange-black">babyartikel.de</a> · <a href="https://www.hauck.de/en/products/saturn-r-duoset">hauck.de</a></p>
-</div>
-
-<!-- JOIE VERSATRAX -->
-<div class="card compact">
-  <span class="rank alt">Compact boxed 3-in-1 · weak trails</span>
-  <h3>Joie Versatrax</h3>
-  <p class="price"><strong>CHF 379.95</strong> · Galaxus, in stock</p>
-  <div class="buy"><a href="https://www.galaxus.ch/de/s10/product/joie-versatrax-kinderwagen-kinderwagen-47058279">🛒 Buy at Galaxus</a></div>
-  <div class="crit">
-    <div class="c"><div class="lab">Forest trails</div><span class="verd warn">⚠️ Light only</span><div class="detail"><b>4 wheels.</b> Foam-filled rubber tyres, limited suspension.</div></div>
-    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Boxed</span><div class="detail">Carrycot + reversible seat + Joie i-Size seat + adapters.</div></div>
-    <div class="c"><div class="lab">Compact fold</div><span class="verd pass">✅ Compact</span><div class="detail">Folded ~82 × 58.5 × 31.5 cm, 11.7 kg. <b>Open 92.4 × 65.5 × 112 cm</b> (handle adj. 100–109).</div></div>
-  </div>
-  <p class="hb">🖐️ Handbrake: <b>No</b> — foot parking brake only.</p>
-  <p class="why">Compact and genuinely 3-in-1 in the box, but the weakest true trail performer of the strong group — best if your paths are mostly hardpack.</p>
-  <div class="colors"><div class="lab2">Available colours (5)</div><div class="swatches">
-    <div class="sw"><img src="images/joie-shale.png" alt="Shale" loading="lazy"><span class="cn">Shale</span></div>
-    <div class="sw"><img src="images/joie-laurel.jpg" alt="Laurel" loading="lazy"><span class="cn">Laurel</span></div>
-    <div class="sw"><img src="images/joie-pebble.jpg" alt="Pebble" loading="lazy"><span class="cn">Pebble</span></div>
-    <div class="sw"><img src="images/joie-deep-sea.png" alt="Deep Sea" loading="lazy"><span class="cn">Deep Sea</span></div>
-    <div class="sw"><img src="images/joie-shell-gray.png" alt="Shell Gray" loading="lazy"><span class="cn">Shell Gray</span></div>
-  </div></div>
-  <p class="src"><a href="https://strollberry.com/strollers/joie-versatrax/">Strollberry</a></p>
-</div>
-
-<!-- THULE -->
-<div class="card compact">
-  <span class="rank alt">Best trails · pricey · long fold</span>
-  <h3>Thule Urban Glide 3</h3>
-  <p class="price"><strong>from ~CHF 628</strong> (4mybaby.ch; Galaxus ~CHF 727–829 by colour) · in stock</p>
-  <div class="buy"><a href="https://www.galaxus.ch/de/s10/product/thule-urban-glide-3-single-kinderwagen-43877101">🛒 Buy at Galaxus</a><a href="https://www.toppreise.ch/preisvergleich?such=thule+urban+glide+3">Compare CH prices</a></div>
-  <div class="crit">
-    <div class="c"><div class="lab">Forest trails</div><span class="verd pass">✅ Best</span><div class="detail"><b>3 wheels.</b> Pneumatic tyres, ~41 cm rear, full suspension — top off-roader here.</div></div>
-    <div class="c"><div class="lab">3-in-1</div><span class="verd warn">⚠️ Capable</span><div class="detail">Bassinet + car seat both sold separately (2-in-1 as sold).</div></div>
-    <div class="c"><div class="lab">Compact fold</div><span class="verd warn">⚠️ Long</span><div class="detail">Folded 88 × 58 × 31 cm (flat but long), 11.9 kg. <b>Open 104 × 69 × 98–115 cm</b> — widest here (69 cm); handle adjustable.</div></div>
-  </div>
-  <p class="hb">🖐️ Handbrake: <b>Yes</b> — twist-grip downhill hand brake + separate foot parking brake.</p>
-  <p class="why">The best pure trail ride, but expensive and the fold is long/awkward for small cars. Worth it only if rough terrain dominates and budget is flexible.</p>
-  <div class="colors"><div class="lab2">Available colours (5)</div><div class="swatches">
-    <div class="sw"><img src="images/thule-tinted-taupe.png" alt="Tinted Taupe" loading="lazy"><span class="cn">Tinted Taupe</span></div>
-    <div class="sw"><img src="images/thule-mist-green.png" alt="Mist Green" loading="lazy"><span class="cn">Mist Green</span></div>
-    <div class="sw"><img src="images/thule-dark-slate.png" alt="Dark Slate" loading="lazy"><span class="cn">Dark Slate</span></div>
-    <div class="sw"><img src="images/thule-mid-blue.png" alt="Mid Blue" loading="lazy"><span class="cn">Mid Blue</span></div>
-    <div class="sw"><img src="images/thule-black.jpg" alt="Black on Black" loading="lazy"><span class="cn">Black</span></div>
-  </div></div>
-  <p class="src"><a href="https://www.thule.com/en-ch/strollers/jogging-strollers/thule-urban-glide-3-_-10101972">thule.com (CH)</a></p>
-</div>
-
-<!-- TFK MONO 3 -->
-<div class="card compact">
-  <span class="rank alt">Premium pneumatic · priciest</span>
-  <h3>TFK Mono 3</h3>
-  <p class="price"><strong>CHF 1,099</strong> combi (frame-only ~CHF 730 at BabyOne) · babycenterschweiz.ch, in stock</p>
-  <div class="buy"><a href="https://www.babycenterschweiz.ch/kinderwagen/tfk/tfk-kinderwagen/tfk-mono3-kombi-kinderwagen-mit-luftraedern.html">🛒 Buy at babycenterschweiz</a></div>
-  <div class="crit">
-    <div class="c"><div class="lab">Forest trails</div><span class="verd pass">✅ Pass</span><div class="detail">3-wheel all-terrain, ~30 cm Schwalbe pneumatic tyres, individually sprung — TFK names forest trails directly.</div></div>
-    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Capable</span><div class="detail">Carrycot + seat in box; true 3-in-1 via the TFK Group 0 adapter + a compatible car seat (Maxi-Cosi/Cybex/Nuna).</div></div>
-    <div class="c"><div class="lab">Compact fold</div><span class="verd warn">⚠️ Wheels-off</span><div class="detail">Folded 92 × 57 × 43 cm (74 × 50 × 30 wheels-off), ~14 kg. <b>Open 120 × 57 × 111–115 cm</b> — longest here (120 cm); narrowest (57 cm); handle adjustable.</div></div>
-  </div>
-  <p class="hb">🖐️ Handbrake: <b>Yes</b> — hand-lever downhill brake (also serves as the parking brake).</p>
-  <p class="why">A genuinely excellent all-terrain pneumatic buggy that reaches true 3-in-1 — its only real knock is <b>price (~€1,100, roughly 3× the Vision X)</b>. Worth it if budget is open and you want top-tier trail hardware.</p>
-  <p class="src"><a href="https://tfk-buggy.com/en/tfk-mono3/SW10017">tfk-buggy.com</a> · <a href="https://tfk-buggy.com/en/tfk-group-0-car-seat-adapter-tfk-pro-mono3-mono4-mono2/T-006-G0-A">Group 0 adapter</a></p>
-</div>
-
-<!-- KINDERKRAFT -->
-<div class="card compact">
-  <span class="rank alt">Real air tyres · cheap · bulky fold</span>
-  <h3>Kinderkraft Prime / Moov 2 Air</h3>
-  <p class="price"><strong>from CHF 375.95</strong> (Prime; Galaxus ~CHF 399–415) · Interdiscount / Galaxus, in stock</p>
-  <div class="buy"><a href="https://www.galaxus.ch/de/s10/product/kinderkraft-prime-3in1-2020-kinderwagen-13107218">🛒 Buy at Galaxus</a><a href="https://www.interdiscount.ch/de/search?q=kinderkraft%20prime">Interdiscount</a></div>
-  <div class="crit">
-    <div class="c"><div class="lab">Forest trails</div><span class="verd pass">✅ Pass</span><div class="detail"><b>4 wheels.</b> Genuine inflatable tyres + double suspension (Prime).</div></div>
-    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Boxed</span><div class="detail">MINK / MINK PRO car seat + adapters in-box.</div></div>
-    <div class="c"><div class="lab">Compact fold</div><span class="verd fail">❌ Bulky</span><div class="detail">Folded: Moov 108 × 60 × 46 cm; Prime classic-pram footprint. <b>Prime open 100 × 59 × 106 cm</b> (handle not adjustable).</div></div>
-  </div>
-  <p class="hb">🖐️ Handbrake: <b>No</b> — foot/central parking brake only.</p>
-  <p class="why">The cheapest way to get <i>real air tyres + boxed 3-in-1</i> — but both fold large (traditional pram footprint). Good value if trunk space isn't tight.</p>
-  <div class="colors"><div class="lab2">Prime — colours (4)</div><div class="swatches">
-    <div class="sw"><img src="images/kk-prime-black.webp" alt="Prime Black" loading="lazy"><span class="cn">Black</span></div>
-    <div class="sw"><img src="images/kk-prime-grey.jpg" alt="Prime Grey" loading="lazy"><span class="cn">Grey</span></div>
-    <div class="sw"><img src="images/kk-prime-beige.jpg" alt="Prime Beige" loading="lazy"><span class="cn">Beige</span></div>
-    <div class="sw"><img src="images/kk-prime-navy.jpg" alt="Prime Navy" loading="lazy"><span class="cn">Navy</span></div>
-  </div>
-  <div class="lab2" style="margin-top:.55rem">Moov 2 Air — colours (3)</div><div class="swatches">
-    <div class="sw"><img src="images/kk-moov-beige.jpg" alt="Moov 2 Air Beige" loading="lazy"><span class="cn">Beige</span></div>
-    <div class="sw"><img src="images/kk-moov-light-grey.jpg" alt="Moov 2 Air Light Grey" loading="lazy"><span class="cn">Light Grey</span></div>
-    <div class="sw"><img src="images/kk-moov-black.webp" alt="Moov 2 Air Pure Black" loading="lazy"><span class="cn">Pure Black</span></div>
-  </div></div>
-  <p class="src"><a href="https://kinderkraft.de/produkte/prime-2020-3in1">kinderkraft.de (Prime)</a> · <a href="https://kinderkraft.co.uk/products/moov-2-air">Moov 2 Air</a></p>
-</div>
-
-<h2 class="section"><span class="dot bad"></span>Considered &amp; rejected</h2>
-<p class="section-note">Fail a hard requirement, have a dealbreaking price, or aren't realistically buyable in Switzerland.</p>
+<h2 class="section"><span class="dot bad"></span>Rejected — no handbrake (foot pedal only)</h2>
+<p class="section-note">All of these passed the original three requirements; several were top picks on the previous version of this page. Requirement #4 removes them. They are kept here so the cost of the handbrake requirement is visible — this is what you are giving up.</p>
 
 <div class="card reject compact">
-  <span class="rank no">✗ Not available in CH</span>
-  <h3>Britax Römer B-Motion 4 Plus</h3>
-  <p class="price">discontinued in CH (no live Swiss offer) · only the non-Plus <b>B-Motion 4</b> is still sold (~CHF 294)</p>
-  <p class="hb">🖐️ Handbrake: <b>No</b> — foot parking brake only.</p>
-  <p class="why"><b>Rejected on availability:</b> a compact, 3-in-1-capable 4-wheeler with native Click &amp; Go and foam tyres (light trails only) — but no longer buyable in Switzerland (toppreise shows no offers; the Swiss retailer pages now 404). For a Britax, look at the current <b>B-Motion 4</b> (non-Plus) instead, or buy the Plus cross-border from Germany (unverified).</p>
-  <div class="colors"><div class="lab2">Colours (were offered): 4</div><div class="swatches">
-    <div class="sw"><img src="images/britax-cosmos-black.jpg" alt="Cosmos Black" loading="lazy"><span class="cn">Cosmos Black</span></div>
-    <div class="sw"><img src="images/britax-lagoon-green.jpg" alt="Lagoon Green" loading="lazy"><span class="cn">Lagoon Green</span></div>
-    <div class="sw"><img src="images/britax-sand-beige.jpg" alt="Sand Beige" loading="lazy"><span class="cn">Sand Beige</span></div>
-    <div class="sw"><img src="images/britax-olive-green.jpg" alt="Olive Green" loading="lazy"><span class="cn">Olive Green</span></div>
-  </div></div>
-  <p class="src"><a href="https://strollberry.com/strollers/britax-b-motion-4-plus/">Strollberry</a> · <a href="https://www.toppreise.ch/preisvergleich/Baby/BRITAX-ROEMER-B-Motion-4-Plus-p530226">toppreise (no offers)</a></p>
+  <span class="rank no">✗ Foot brake only</span>
+  <h3>Hauck Vision X Trio Set</h3>
+  <p class="price">CHF 474.90 · <b>was the "best value all-rounder" pick</b></p>
+  <div class="crit">
+    <div class="c brake no"><div class="lab">Handbrake</div><span class="verd fail">❌ None</span><div class="detail">Foot parking brake only.</div></div>
+    <div class="c"><div class="lab">Forest trails</div><span class="verd warn">⚠️ Light only</span><div class="detail">Puncture-proof rubber (rear 26 cm) + suspension, not true pneumatic.</div></div>
+    <div class="c"><div class="lab">3-in-1</div><span class="verd pass">✅ Boxed</span><div class="detail">Carrycot + seat + Drive N Care i-Size seat + adapter all in-box.</div></div>
+    <div class="c"><div class="lab">Compact fold</div><span class="verd pass">✅ Smallest</span><div class="detail">71 × 58 × 32 cm — the most compact on this page.</div></div>
+  </div>
+  <p class="why"><b>The most painful rejection.</b> It was the cheapest complete answer to the first three
+  requirements — everything in one box, smallest fold, CHF 475 all-in. Nothing that survives requirement #4
+  comes close on price or packing size. If the handbrake turns out to be negotiable, come straight back here.
+  <span class="src"><a href="https://www.galaxus.ch/de/s10/product/hauck-3in1-kinderwagen-set-vision-x-trio-set-black-kinderwagen-54323128">galaxus.ch</a></span></p>
 </div>
+
+<div class="card reject compact">
+  <span class="rank no">✗ Foot brake only</span>
+  <h3>LIONELO Amber 3-in-1</h3>
+  <p class="price">CHF 360 · <b>was the ② 2nd pick</b></p>
+  <p class="why"><b>Rejected — verified, not assumed.</b> The previous version of this page listed the brake as
+  "unverified". It is now settled: the official 132-page Lionelo manual documents a single stopping device,
+  a <b>"parking mechanism — press to lock, lift to unlock"</b> foot pedal, and the words
+  <i>brake / Bremse / hamulec</i> appear <b>nowhere in the entire manual</b>. Strollberry's dedicated
+  "deceleration handbrake" field reads <b>No</b>, and every Amazon.de brake mention says
+  <i>Zentralbremse</i> (central brake), never <i>Handbremse</i>. Real air tyres and a boxed car seat at
+  CHF 360 — but no handbrake, so it fails requirement #4 outright.
+  <span class="src"><a href="https://strollberry.com/strollers/lionelo-amber/">Strollberry — "Deceleration handbrake: No"</a> · <a href="https://lionelo.de/lionelo-amber-3in1-dreamin-kombikinderwagen">Lionelo manual (DE)</a></span></p>
+</div>
+
+<div class="card reject compact">
+  <span class="rank no">✗ Foot brake only</span>
+  <h3>Hauck Saturn R Trio Set</h3>
+  <p class="price">CHF 459.90</p>
+  <p class="why"><b>Rejected:</b> foot parking brake only. Otherwise a genuine pass — air-chamber wheels,
+  "convincing off-road", Maxi-Cosi i-Size seat and adapters in-box, folded 85 × 59 × 39 cm. The best-trail
+  boxed set, undone by requirement #4.
+  <span class="src"><a href="https://www.hauck.de/en/products/saturn-r-duoset">hauck.de</a></span></p>
+</div>
+
+<div class="card reject compact">
+  <span class="rank no">✗ Foot brake only</span>
+  <h3>Kinderkraft Prime / Moov 2 Air</h3>
+  <p class="price">from CHF 375.95</p>
+  <p class="why"><b>Rejected:</b> foot/central parking brake only. Was already the weakest on fold (up to
+  108 × 60 × 46 cm); the missing handbrake settles it. Genuine inflatable tyres + boxed 3-in-1 at the
+  lowest price on the page, if requirement #4 is ever dropped.
+  <span class="src"><a href="https://kinderkraft.de/produkte/prime-2020-3in1">kinderkraft.de</a></span></p>
+</div>
+
+<div class="card reject compact">
+  <span class="rank no">✗ Foot brake only</span>
+  <h3>Joie Versatrax</h3>
+  <p class="price">CHF 379.95</p>
+  <p class="why"><b>Rejected:</b> foot parking brake only — and it was already the weakest true trail performer
+  of the qualifying group (foam-filled tyres, limited suspension). Two reasons to skip it now.
+  <span class="src"><a href="https://strollberry.com/strollers/joie-versatrax/">Strollberry</a></span></p>
+</div>
+
+<h2 class="section"><span class="dot bad"></span>Rejected on other grounds</h2>
+<p class="section-note">Fail a different hard requirement, have a dealbreaking price, or aren't realistically buyable in Switzerland.</p>
 
 <div class="card reject compact">
   <span class="rank no">✗ Can't become 3-in-1</span>
   <h3>hauck Runner 3</h3>
-  <p class="price">~€255–280 · genuine all-terrain 3-wheel jogger</p>
-  <p class="hb">🖐️ Handbrake: <b>Yes</b> — handlebar handbrake for downhill speed control.</p>
-  <p class="why"><b>Rejected:</b> genuine all-terrain <b>3-wheel</b> jogger, but it has <b>no infant car-seat compatibility at all</b> — no adapter exists, so it can't reach 3-in-1 even under the relaxed rule. Carrycot is only an optional soft add-on. This is a capability failure, not a stock issue.
+  <p class="price">~€255–280 · genuine all-terrain 3-wheel jogger · <b>has a handbrake</b></p>
+  <p class="why"><b>Rejected despite passing the new requirement:</b> it has a proper handlebar handbrake for
+  downhill speed control and genuine all-terrain wheels at a third of the Thule's price — but it has
+  <b>no infant car-seat compatibility at all</b>. No adapter exists, so it cannot reach 3-in-1 even under the
+  relaxed rule, and the carrycot is only a soft optional add-on. A capability failure, not a stock issue.
   <span class="src"><a href="https://www.hauck.de/en/products/runner-3">hauck.de</a></span></p>
 </div>
 
 <div class="card reject compact">
-  <span class="rank no">✗ ~€800+ · light trails only</span>
-  <h3>ABC Design Salsa 4 Air</h3>
-  <p class="price">~€799 base 2-in-1 / ~€800–1,183 with Tulip car seat</p>
-  <p class="hb">🖐️ Handbrake: <b>No</b> — foot parking brake only.</p>
-  <p class="why"><b>Rejected:</b> comfortable air-tyred 4-wheeler, but Partial on all three — <b>not marketed as all-terrain</b> (light gravel/cobble only), true 3-in-1 only in the specific "3in1 incl. Tulip" bundle (base set has no car seat), and a bulky 14.5 kg fold that doesn't free-stand. At ~€800+ it offers no advantage over the cheaper top picks.
-  <span class="src"><a href="https://strollberry.com/strollers/abc-design-salsa-4-air/">Strollberry</a> · <a href="https://www.babyartikel.de/en/marke/abc-design">babyartikel.de</a></span></p>
+  <span class="rank no">✗ Not available in CH · no handbrake</span>
+  <h3>Britax Römer B-Motion 4 Plus</h3>
+  <p class="price">discontinued in CH (no live Swiss offer)</p>
+  <p class="why"><b>Rejected twice over:</b> foot parking brake only, <i>and</i> no longer buyable in Switzerland
+  (toppreise shows no offers; Swiss retailer pages 404).
+  <span class="src"><a href="https://strollberry.com/strollers/britax-b-motion-4-plus/">Strollberry</a></span></p>
 </div>
 
 <div class="card reject compact">
-  <span class="rank no">✗ 15 kg weight limit</span>
+  <span class="rank no">✗ ~€800+ · no handbrake</span>
+  <h3>ABC Design Salsa 4 Air</h3>
+  <p class="price">~€799 base 2-in-1 / ~€800–1,183 with Tulip car seat</p>
+  <p class="why"><b>Rejected:</b> foot parking brake only, and already Partial on all three original
+  requirements — not marketed as all-terrain, true 3-in-1 only in the specific Tulip bundle, and a bulky
+  14.5 kg fold. At ~€800+ it offers nothing the survivors don't.
+  <span class="src"><a href="https://strollberry.com/strollers/abc-design-salsa-4-air/">Strollberry</a></span></p>
+</div>
+
+<div class="card reject compact">
+  <span class="rank no">✗ 15 kg limit · no handbrake</span>
   <h3>X-lander X-Move</h3>
   <p class="price">~€300 · air tyres + suspension</p>
-  <p class="hb">🖐️ Handbrake: <b>No</b> — foot central parking brake only.</p>
-  <p class="why"><b>Rejected:</b> <b>4-wheel</b> with air tyres + suspension, but rated only to <b>15 kg</b> — a real functional limit (most rivals reach 22–25 kg, i.e. ~4 years), so your child outgrows it early. The car seat is also adapter-only, not in-box. Down-ranked on capability, not stock.
+  <p class="why"><b>Rejected:</b> foot central parking brake only, and rated to just <b>15 kg</b> — a real
+  functional limit when rivals reach 22–25 kg, so your child outgrows it early.
   <span class="src"><a href="https://x-lander.com/en/p/pushchair-travel-system-x-move/">x-lander.com</a></span></p>
+</div>
+
+<div class="card reject compact">
+  <span class="rank no">✗ Foot brake only (checked in this pass)</span>
+  <h3>Bumbleride Speed</h3>
+  <p class="price">~USD 700 · 12"/16" genuine air tyres · all-wheel suspension</p>
+  <p class="why"><b>Rejected:</b> despite being a serious running jogger with the best tyre package in its class,
+  it has <b>no hand brake of any kind</b> — the parking brake is a single foot pedal linking the rear wheels.
+  Checked specifically because "jogger = handbrake" is a bad assumption; it isn't true here. No Swiss retail
+  presence either.
+  <span class="src"><a href="https://www.babygearlab.com/reviews/getting-around/jogging-stroller/bumbleride-speed">BabyGearLab — "does not have a hand brake of any sort"</a></span></p>
+</div>
+
+<div class="card reject compact">
+  <span class="rank no">✗ Foot brake only</span>
+  <h3>Emmaljunga NXT90 / NXT90 F</h3>
+  <p class="price">~CHF 1,300+ · air tyres optional (Lounge / Outdoor) · 4mybaby.ch</p>
+  <p class="why"><b>Rejected:</b> the obvious Swedish trekking-pram candidate, and it fails on the brake — the
+  NXT90 uses a <b>foot-operated brake lever</b> acting on both rear wheels, with no handlebar lever offered.
+  Otherwise a genuine forest-path pram with real air tyres and a carrycot in the box; if requirement #4 is ever
+  dropped it comes straight back onto the list.
+  <span class="src"><a href="https://www.4mybaby.ch/emmaljunga-nxt90-kinderwagen-36133">4mybaby.ch</a></span></p>
+</div>
+
+<div class="card reject compact">
+  <span class="rank no">✗ Has the brake — can't buy it in CH</span>
+  <h3>BOB Alterrain Pro · Baby Jogger Summit X3</h3>
+  <p class="price">US models · no Swiss offers found</p>
+  <p class="why"><b>Rejected on availability, not merit.</b> Both have exactly the brake this list is built
+  around — the Alterrain Pro's lever gives one-handed speed control on descents (the plain Alterrain and the
+  Revolution Flex do <b>not</b> have it, a distinction worth knowing if you shop used). Neither is distributed
+  in Switzerland; the Summit X3 is effectively end-of-life. Import means no local warranty or spares — worth it
+  only if you find one second-hand at a real discount.
+  <span class="src"><a href="https://strolleria.com/blogs/news/best-jogging-strollers">Strolleria — brake comparison</a></span></p>
+</div>
+
+<div class="card reject compact">
+  <span class="rank no">✗ Has the brake — no active CH dealer</span>
+  <h3>Gesslein F6 Air+</h3>
+  <p class="price">~€900+ · <b>optional Verzögerungs-Handbremse</b> (Art. 90140, retrofittable to all Air+ models)</p>
+  <p class="why"><b>The near-miss of this pass.</b> On paper it is excellent: a proper deceleration handbrake
+  that can be added at any time, sprung Air+ foam-core wheels, carrycot and car-seat adapters, and the
+  <b>most compact fold of anything considered here — 92 × 58 × 32 cm</b>. But the Swiss channel has dried up
+  (babycenterschweiz has dropped the brand; only used units on Ricardo/eBay.ch), so buying one means a German
+  order with no local service. Listed here so it can be reconsidered if a CH dealer reappears.
+  <span class="src"><a href="https://www.gesslein.de/handbremse.html">gesslein.de — handbrake</a> · <a href="https://www.gesslein.de/kinderwagen-f6.html">F6 Air+</a></span></p>
 </div>
 
 <h2 class="section">At a glance</h2>
 <table class="cmp">
-  <tr><th>Model</th><th>Price (CHF)</th><th>Wheels (Ø)</th><th>Suspension</th><th>Handbrake</th><th>Trails</th><th>3-in-1</th><th>Fold (L×W×H)</th><th>Weight</th><th>Buy in CH</th></tr>
-  <tr><td>Mountain Buggy Urban Jungle ★</td><td>~628 (buggy)</td><td>3 · ~30 cm</td><td>Rear</td><td class="tick">✅ downhill</td><td class="tick">✅</td><td class="tick">✅ add-ons</td><td class="tw">33×63×89</td><td>11 kg</td><td class="tick">Manor / 4mybaby</td></tr>
-  <tr><td>LIONELO Amber ②</td><td>360 (DE ~300)</td><td>4 · rear ~25 cm</td><td>Front+rear</td><td>? unverified</td><td class="tick">✅</td><td class="tick">✅ boxed</td><td class="tw">38×60×~88</td><td>~12 kg</td><td class="tick">Galaxus</td></tr>
-  <tr><td>Hauck Vision X Trio</td><td>474.90</td><td>4 · rear 26 cm</td><td>Yes</td><td>No</td><td class="tw">⚠️ light</td><td class="tick">✅ boxed</td><td class="tick">71×58×32</td><td>set ~20 kg</td><td class="tick">Galaxus</td></tr>
-  <tr><td>Baby Jogger City Mini GT2</td><td>~570</td><td>3 · ~22 cm</td><td>All-wheel</td><td class="tw">✅ parking</td><td class="tick">✅</td><td class="tick">✅ add-ons</td><td class="tick">78×65×26.5</td><td>10.3 kg</td><td class="tick">techstudio / Galaxus</td></tr>
-  <tr><td>Hauck Saturn R Trio</td><td>459.90</td><td>4 · air-chamber</td><td>Yes</td><td>No</td><td class="tick">✅</td><td class="tick">✅ boxed</td><td class="tw">85×59×39</td><td>—</td><td class="tick">Galaxus</td></tr>
-  <tr><td>Joie Versatrax</td><td>379.95</td><td>4</td><td>Limited</td><td>No</td><td class="tw">⚠️ light</td><td class="tick">✅ boxed</td><td class="tick">82×58.5×31.5</td><td>11.7 kg</td><td class="tick">Galaxus</td></tr>
-  <tr><td>Thule Urban Glide 3</td><td>from ~628</td><td>3 · ~41 cm rear</td><td>Full</td><td class="tick">✅ downhill</td><td class="tick">✅ best</td><td class="tw">⚠️ add-ons</td><td class="tw">88×58×31</td><td>11.9 kg</td><td class="tick">4mybaby</td></tr>
-  <tr><td>TFK Mono 3</td><td>1,099</td><td>3 · ~30 cm</td><td>Sprung (each)</td><td class="tick">✅ downhill</td><td class="tick">✅</td><td class="tick">✅ add-ons</td><td class="tw">92×57×43 (wheels off 74×50×30)</td><td>~14 kg</td><td class="tick">babycenterschweiz</td></tr>
-  <tr><td>Kinderkraft Prime / Moov 2 Air</td><td>from 375.95</td><td>4 · large air</td><td>Double (Prime)</td><td>No</td><td class="tick">✅</td><td class="tick">✅ boxed</td><td class="tx">up to 108×60×46</td><td>~12 kg</td><td class="tick">Interdiscount</td></tr>
-  <tr class="reject"><td>Britax B-Motion 4 Plus</td><td>~302 (DE)</td><td>4 · rear ~25 cm</td><td>All-wheel</td><td>No</td><td class="tw">⚠️ light</td><td class="tick">✅ add-ons</td><td class="tick">73×55.5×45</td><td>~11 kg</td><td class="tx">✗ Not in CH</td></tr>
-  <tr class="reject"><td>hauck Runner 3</td><td>~260</td><td>3 · ~30/41 cm</td><td>Adj. rear</td><td class="tick">✅ downhill</td><td class="tick">✅</td><td class="tx">❌ none</td><td class="tw">47×56×84.5</td><td>~14 kg</td><td>—</td></tr>
+  <tr><th>Model</th><th class="key">Handbrake</th><th>Price (CHF)</th><th>Wheels (Ø)</th><th>Suspension</th><th>Trails</th><th>3-in-1</th><th>Fold (L×W×H)</th><th>Weight</th><th>Buy in CH</th></tr>
+  <tr><td>Thule Urban Glide 3 ★</td><td class="tick">✅ Drag (twist) + foot park</td><td>from ~628</td><td>3 · ~41 cm rear</td><td>Full</td><td class="tick">✅ best</td><td class="tw">⚠️ add-ons</td><td class="tw">88×58×31</td><td>11.9 kg</td><td class="tick">4mybaby / Galaxus</td></tr>
+  <tr><td>Mountain Buggy Terrain 3.0 ②</td><td class="tick">✅ Drag (adjustable) + foot park</td><td>746–829</td><td>3 · 16" + 12" sets</td><td>Rear</td><td class="tick">✅ best</td><td class="tick">✅ add-ons</td><td class="tx">93×63×39</td><td>13.5 kg</td><td class="tick">Orchestra / Galaxus</td></tr>
+  <tr><td>TFK Mono 3</td><td class="tick">✅ Drag + park, one lever (disc)</td><td>1,099</td><td>3 · ~30 cm</td><td>Sprung (each)</td><td class="tick">✅</td><td class="tick">✅ add-ons</td><td class="tw">92×57×43 (wheels off 74×50×30)</td><td>~13.7 kg</td><td class="tick">babycenterschweiz</td></tr>
+  <tr><td>UPPAbaby Ridge <b>NEW</b></td><td class="tick">✅ Disc drag (adjustable) + foot park</td><td>559–799</td><td>3 · 40 cm rear / 30 cm front</td><td>Two-stage</td><td class="tick">✅ strong</td><td class="tw">⚠️ add-ons</td><td class="tw">47×66×93</td><td>13.2 kg</td><td class="tick">4mybaby / bebeparadies</td></tr>
+  <tr><td>TFK mono4 <b>NEW</b></td><td class="tick">✅ Drag + park, one lever (disc)</td><td>1,099</td><td>4 · Schwalbe air</td><td>Sprung (each)</td><td class="tick">✅ strong</td><td class="tick">✅ combi in box</td><td class="tw">92×57×48 (wheels off 74×50×46)</td><td>13.7 kg</td><td class="tick">babycenterschweiz</td></tr>
+  <tr><td>Naturkind Lux Evo mit HB <b>NEW</b></td><td class="tick">✅ Bicycle-style drag</td><td>719</td><td>4 · large foam (Solight Ecco)</td><td>Front + rear</td><td class="tw">⚠️ good</td><td class="tick">✅ carrycot in box</td><td class="tw">87×64×47</td><td>n/a</td><td class="tick">Galaxus / panda</td></tr>
+  <tr><td>Hartan Racer GTS mit Handbremse <b>NEW</b></td><td class="tick">✅ Deceleration lever (option/retrofit)</td><td>~1,698</td><td>4 · foam air-chamber, front 23.4 cm</td><td>Front + rear</td><td class="tw">⚠️ light</td><td class="tick">✅ carrycot in set</td><td class="tw">width ≤58, wheels off</td><td>~15 kg</td><td class="tick">bebeparadies / Galaxus</td></tr>
+  <tr><td>Mountain Buggy Urban Jungle</td><td class="tw">⚠️ Parking only (go/stop)</td><td>~628 (buggy)</td><td>3 · ~30 cm</td><td>Rear</td><td class="tick">✅</td><td class="tick">✅ add-ons</td><td class="tw">33×63×89</td><td>11 kg</td><td class="tick">smart-baby / 4mybaby</td></tr>
+  <tr><td>Baby Jogger City Mini GT2</td><td class="tw">⚠️ Parking only (lever)</td><td>~570</td><td>3 · ~22 cm</td><td>All-wheel</td><td class="tick">✅</td><td class="tick">✅ add-ons</td><td class="tick">78×65×26.5</td><td>10.3 kg</td><td class="tick">techstudio / Galaxus</td></tr>
+  <tr class="reject"><td>Hauck Vision X Trio</td><td class="tx">❌ Foot only</td><td>474.90</td><td>4 · rear 26 cm</td><td>Yes</td><td class="tw">⚠️ light</td><td class="tick">✅ boxed</td><td class="tick">71×58×32</td><td>set ~20 kg</td><td>Galaxus</td></tr>
+  <tr class="reject"><td>LIONELO Amber</td><td class="tx">❌ Foot only (verified)</td><td>360</td><td>4 · rear ~24 cm</td><td>Front+rear</td><td class="tick">✅</td><td class="tick">✅ boxed</td><td class="tw">38×60×~88</td><td>~12 kg</td><td>Galaxus</td></tr>
+  <tr class="reject"><td>Hauck Saturn R Trio</td><td class="tx">❌ Foot only</td><td>459.90</td><td>4 · air-chamber</td><td>Yes</td><td class="tick">✅</td><td class="tick">✅ boxed</td><td class="tw">85×59×39</td><td>—</td><td>Galaxus</td></tr>
+  <tr class="reject"><td>Kinderkraft Prime / Moov 2 Air</td><td class="tx">❌ Foot only</td><td>from 375.95</td><td>4 · large air</td><td>Double (Prime)</td><td class="tick">✅</td><td class="tick">✅ boxed</td><td class="tx">up to 108×60×46</td><td>~12 kg</td><td>Interdiscount</td></tr>
+  <tr class="reject"><td>Joie Versatrax</td><td class="tx">❌ Foot only</td><td>379.95</td><td>4</td><td>Limited</td><td class="tw">⚠️ light</td><td class="tick">✅ boxed</td><td class="tick">82×58.5×31.5</td><td>11.7 kg</td><td>Galaxus</td></tr>
+  <tr class="reject"><td>Bumbleride Speed</td><td class="tx">❌ Foot only (verified)</td><td>not in CH</td><td>3 · 16"/12" air</td><td>All-wheel</td><td class="tick">✅</td><td class="tw">⚠️ add-ons</td><td class="tw">—</td><td>~11.6 kg</td><td class="tx">—</td></tr>
+  <tr class="reject"><td>Emmaljunga NXT90</td><td class="tx">❌ Foot only</td><td>~1,300+</td><td>4 · air (optional)</td><td>Yes</td><td class="tick">✅</td><td class="tick">✅ carrycot in box</td><td class="tw">—</td><td>—</td><td class="tick">4mybaby</td></tr>
+  <tr class="reject"><td>Gesslein F6 Air+</td><td class="tick">✅ Drag (option/retrofit)</td><td>~€900+</td><td>4 · Air+ foam-core</td><td>Front</td><td class="tw">⚠️ good</td><td class="tick">✅ add-ons</td><td class="tick">92×58×32</td><td>—</td><td class="tx">no CH dealer</td></tr>
+  <tr class="reject"><td>BOB Alterrain Pro / BJ Summit X3</td><td class="tick">✅ Drag</td><td>US only</td><td>3 · air</td><td>Yes</td><td class="tick">✅</td><td class="tw">⚠️ add-ons</td><td class="tw">—</td><td>~12.7 kg</td><td class="tx">—</td></tr>
+  <tr class="reject"><td>hauck Runner 3</td><td class="tick">✅ Drag</td><td>~260</td><td>3 · ~30/41 cm</td><td>Adj. rear</td><td class="tick">✅</td><td class="tx">❌ none</td><td class="tw">47×56×84.5</td><td>~14 kg</td><td>—</td></tr>
 </table>
 
 <footer>
-  Facts verified against manufacturer and retailer pages (linked per model). Some live prices could not be
-  auto-fetched and reflect listed street prices; folded dimensions and bundle contents (which exact car seat)
-  vary by colour/retailer — confirm the specific SKU before buying. "3-in-1" here means the capability is
-  reachable (boxed, or via an available carrycot + car-seat adapter). All 14 researched candidates are now
-  included.
+  Facts verified against manufacturer manuals, spec pages and retailer listings (linked per model). Brake
+  claims required positive evidence — a spec sheet that simply omits the brake was treated as "foot pedal",
+  which is the segment default. Two corrections were made in this revision: the <b>Mountain Buggy Urban
+  Jungle</b> has a go/stop parking handbrake, <b>not</b> the downhill lever previously claimed here, and the
+  <b>LIONELO Amber</b>'s brake is now confirmed foot-only rather than unverified.
+  <br><b>Second pass, 4 Aug 2026:</b> four qualifiers added (<b>UPPAbaby Ridge</b>, <b>TFK mono4</b>,
+  <b>Naturkind Lux Evo mit HB</b>, <b>Hartan Racer GTS mit Handbremse</b>) and a third correction made — the
+  claim that the handbrake requirement rules out four-wheel prams was wrong; three of the four additions are
+  4-wheelers. Four more models were checked and rejected: <b>Bumbleride Speed</b> and <b>Emmaljunga NXT90</b>
+  (foot brake only), <b>Gesslein F6 Air+</b> and <b>BOB Alterrain Pro / Baby Jogger Summit X3</b> (real
+  handbrake, not buyable in Switzerland). Prices and folded dimensions vary by colour/retailer and some could
+  not be auto-fetched — confirm the specific SKU (especially <b>"mit Handbremse"</b> on the Hartan and
+  <b>"mit HB"</b> on the Naturkind, which are separate variants), and the Terrain generation (3.0 vs.
+  incoming V4), before buying.
+  <br><b>Third pass, 5 Aug 2026 — review grades:</b> the six 3-wheelers with a handbrake were graded on
+  published reviews (BabyGearLab lab tests, MadeForMums expert reviews, retailer owner pools), normalised
+  to /10 and averaged; see the table near the top. The result narrows the field to <b>Thule Urban Glide 3
+  (9.1)</b> and <b>UPPAbaby Ridge (8.6)</b>. Grades are only as good as their sources — the TFK Mono 3 rests
+  on one German magazine test, and the City Mini GT2 has no clean owner pool, so both are flagged ⚠️.
+  Also this pass: the <b>Ridge colour line-up in CH</b> was pinned down (Jake and Theo in stock, Reggie and
+  Bryce back-ordered 10–12 weeks), the best live price found (<b>Jake, CHF 559.35 at 4mybaby</b>, single
+  unit), and a dead <b>babystar.ch</b> buy link removed — that shop has moved to befox.ch and the old Ridge
+  URL now 404s. The top picks were reordered to match the grades: the <b>UPPAbaby Ridge is now ②</b>, the
+  <b>Mountain Buggy Terrain 3.0</b> drops out of the picks.
 </footer>
 </div>
 </body>
